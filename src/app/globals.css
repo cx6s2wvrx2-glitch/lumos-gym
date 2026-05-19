@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background-color: #0A0A0A; color: #F5F5F5; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #141414; }
+  ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 2px; }
+}
+
+@layer components {
+  .lumos-card { background: #1C1C1C; border: 1px solid #2A2A2A; border-radius: 16px; padding: 24px; }
+  .lumos-input { width: 100%; background: #141414; border: 1px solid #2A2A2A; border-radius: 12px; padding: 12px 16px; color: #F5F5F5; transition: border-color 0.2s; }
+  .lumos-input:focus { border-color: #D4A843; outline: none; }
+  .lumos-input::placeholder { color: #888888; }
+  .lumos-label { display: block; font-size: 0.875rem; font-weight: 500; color: #888888; margin-bottom: 8px; }
+  .btn-primary { background: #D4A843; color: #0A0A0A; font-weight: 600; padding: 12px 24px; border-radius: 12px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; width: 100%; }
+  .btn-primary:hover { background: #E8C46A; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-secondary { background: transparent; color: #F5F5F5; font-weight: 500; padding: 12px 24px; border-radius: 12px; border: 1px solid #2A2A2A; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; width: 100%; }
+  .btn-secondary:hover { border-color: #D4A843; background: #1C1C1C; }
+  .btn-ghost { background: transparent; color: #888888; padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; transition: all 0.2s; }
+  .btn-ghost:hover { background: #1C1C1C; color: #F5F5F5; }
+}
