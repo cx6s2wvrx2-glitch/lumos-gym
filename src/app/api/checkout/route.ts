@@ -1,11 +1,11 @@
+export const runtime = "nodejs";
 import { NextRequest, NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
-import { createAdminClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 export async function POST(request: NextRequest) {
   try {
     const { membership_slug, member_id } = await request.json()
-
     const supabase = await createAdminClient()
 
     const { data: membership } = await supabase
@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (!membership) {
-      return NextResponse.json({ error: 'Membership not found' }, { status: 404 })
+      return NextResponse.json({ error: 'Membership not found' }, { status: 200 })
     }
 
     const { data: profile } = await supabase
@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (!profile) {
-      return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
+      return NextResponse.json({ error: 'Profile not found' }, { status: 200 })
     }
 
     let customerId = profile.stripe_customer_id
@@ -37,33 +37,24 @@ export async function POST(request: NextRequest) {
         metadata: { member_id },
       })
       customerId = customer.id
-
-      await supabase
-        .from('profiles')
-        .update({ stripe_customer_id: customerId })
-        .eq('id', member_id)
+      await supabase.from('profiles').update({ stripe_customer_id: customerId }).eq('id', member_id)
     }
 
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       payment_method_types: ['card'],
-      line_items: [
-        {
-          price_data: {
-            currency: 'eur',
-            product_data: {
-              name: membership.name,
-              description: membership.description || '',
-            },
-            unit_amount: membership.price_cents,
-            recurring: { interval: 'month' },
-          },
-          quantity: 1,
+      line_items: [{
+        price_data: {
+          currency: 'eur',
+          product_data: { name: membership.name },
+          unit_amount: membership.price_cents,
+          recurring: { interval: 'month' },
         },
-      ],
+        quantity: 1,
+      }],
       mode: 'subscription',
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/membership`,
+      success_url: process.env.NEXT_PUBLIC_APP_URL + '/payment-success?session_id={CHECKOUT_SESSION_ID}',
+      cancel_url: process.env.NEXT_PUBLIC_APP_URL + '/membership',
       metadata: { member_id, membership_id: membership.id },
     })
 
@@ -75,16 +66,9 @@ export async function POST(request: NextRequest) {
       stripe_session_id: session.id,
     })
 
-    await supabase.from('member_memberships').upsert({
-      member_id,
-      membership_id: membership.id,
-      status: 'pending',
-      stripe_checkout_session: session.id,
-    })
-
     return NextResponse.json({ url: session.url })
-  } catch (error) {
-    console.error('Checkout error:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  } catch (error: any) {
+    console.error('Checkout error:', error?.message)
+    return NextResponse.json({ error: error?.message }, { status: 200 })
   }
 }
