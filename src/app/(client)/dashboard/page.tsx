@@ -3,33 +3,31 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
-import { Calendar, CreditCard, LogOut, Plus, Loader2 } from 'lucide-react'
+import { Calendar, CreditCard, LogOut, Plus, Loader2, Clock } from 'lucide-react'
 
-const DAY_NAMES: Record<number, string> = {
-  1: 'Δευτέρα', 2: 'Τρίτη', 3: 'Τετάρτη', 4: 'Πέμπτη', 5: 'Παρασκευή'
-}
+const DAY_NAMES = { 1:'Δευτέρα', 2:'Τρίτη', 3:'Τετάρτη', 4:'Πέμπτη', 5:'Παρασκευή' }
 
 export default function DashboardPage() {
   const router = useRouter()
   const supabase = createClient()
-  const [profile, setProfile] = useState<any>(null)
-  const [membership, setMembership] = useState<any>(null)
-  const [bookings, setBookings] = useState<any[]>([])
+  const [profile, setProfile] = useState(null)
+  const [membership, setMembership] = useState(null)
+  const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => { loadData() }, [])
 
   const loadData = async () => {
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) { router.push('/login'); return }
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) { router.push('/login'); return }
 
-    const { data: profileData } = await supabase.from('profiles').select('*').eq('id', user.id).single()
+    const { data: profileData } = await supabase.from('profiles').select('*').eq('id', session.user.id).single()
     setProfile(profileData)
 
     const { data: mm } = await supabase
       .from('member_memberships')
       .select('*, membership:memberships(*)')
-      .eq('member_id', user.id)
+      .eq('member_id', session.user.id)
       .eq('status', 'active')
       .single()
     setMembership(mm)
@@ -37,9 +35,8 @@ export default function DashboardPage() {
     const { data: bookingsData } = await supabase
       .from('bookings')
       .select('*, slot:weekly_slots(*)')
-      .eq('member_id', user.id)
+      .eq('member_id', session.user.id)
       .eq('status', 'active')
-      .order('slot(day_of_week)')
     setBookings(bookingsData || [])
     setLoading(false)
   }
@@ -68,7 +65,9 @@ export default function DashboardPage() {
       </nav>
 
       <div style={{maxWidth:'800px',margin:'0 auto',padding:'32px 24px'}}>
-        <h1 style={{fontSize:'1.75rem',fontWeight:'bold',color:'#F5F5F5',marginBottom:'24px'}}>Καλώς ήρθες, {profile?.full_name?.split(' ')[0]}! 👋</h1>
+        <h1 style={{fontSize:'1.75rem',fontWeight:'bold',color:'#F5F5F5',marginBottom:'24px'}}>
+          Καλώς ήρθες, {profile?.full_name?.split(' ')[0]}! 👋
+        </h1>
 
         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'16px',marginBottom:'24px'}}>
           <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'20px'}}>
@@ -88,7 +87,7 @@ export default function DashboardPage() {
               </>
             ) : (
               <>
-                <p style={{color:'#888888',margin:'0 0 12px'}}>Δεν έχεις ενεργή συνδρομή</p>
+                <p style={{color:'#888888',margin:'0 0 12px',fontSize:'0.875rem'}}>Δεν έχεις ενεργή συνδρομή</p>
                 <Link href="/membership" style={{color:'#D4A843',fontSize:'0.875rem',fontWeight:'600',textDecoration:'none'}}>Επίλεξε πακέτο →</Link>
               </>
             )}
@@ -99,14 +98,16 @@ export default function DashboardPage() {
               <Calendar size={18} color="#D4A843" />
               <span style={{color:'#888888',fontSize:'0.875rem'}}>Οι Προπονήσεις μου</span>
             </div>
-            <p style={{color:'#F5F5F5',fontWeight:'700',fontSize:'2rem',margin:'0 0 4px'}}>{bookings.length}</p>
+            <p style={{color:'#F5F5F5',fontWeight:'700',fontSize:'2.5rem',margin:'0 0 4px'}}>{bookings.length}</p>
             <p style={{color:'#888888',fontSize:'0.875rem',margin:0}}>σταθερές ώρες / εβδομάδα</p>
           </div>
         </div>
 
         <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'20px',marginBottom:'24px'}}>
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'16px'}}>
-            <h2 style={{color:'#F5F5F5',fontWeight:'600',margin:0}}>Οι Ώρες μου</h2>
+            <h2 style={{color:'#F5F5F5',fontWeight:'600',margin:0,display:'flex',alignItems:'center',gap:'8px'}}>
+              <Clock size={18} color="#D4A843" />Οι Ώρες μου
+            </h2>
             {membership && (
               <Link href="/booking" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 16px',borderRadius:'8px',textDecoration:'none',fontSize:'0.875rem',display:'flex',alignItems:'center',gap:'4px'}}>
                 <Plus size={14} />Επεξεργασία
@@ -122,14 +123,11 @@ export default function DashboardPage() {
               )}
             </div>
           ) : (
-            <div style={{display:'flex',flexDirection:'column',gap:'8px'}}>
-              {bookings.map((booking: any) => (
-                <div key={booking.id} style={{display:'flex',alignItems:'center',justifyContent:'space-between',background:'#141414',borderRadius:'10px',padding:'12px 16px'}}>
-                  <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
-                    <div style={{width:'8px',height:'8px',borderRadius:'50%',background:'#22C55E'}} />
-                    <span style={{color:'#F5F5F5',fontWeight:'500'}}>{DAY_NAMES[booking.slot?.day_of_week]}</span>
-                  </div>
-                  <span style={{color:'#D4A843',fontWeight:'600'}}>{booking.slot?.time_start?.substring(0,5)}</span>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(160px,1fr))',gap:'8px'}}>
+              {bookings.sort((a,b) => a.slot?.day_of_week - b.slot?.day_of_week).map((booking) => (
+                <div key={booking.id} style={{background:'#141414',borderRadius:'10px',padding:'12px 16px',border:'1px solid #2A2A2A'}}>
+                  <p style={{color:'#D4A843',fontWeight:'600',fontSize:'0.875rem',margin:'0 0 4px'}}>{DAY_NAMES[booking.slot?.day_of_week]}</p>
+                  <p style={{color:'#F5F5F5',fontWeight:'700',fontSize:'1.25rem',margin:0}}>{booking.slot?.time_start?.substring(0,5)}</p>
                 </div>
               ))}
             </div>
