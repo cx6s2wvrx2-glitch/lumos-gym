@@ -125,3 +125,4 @@ export default function AdminRequestsPage() {
     </div>
   )
 }
+export const dynamic = 'force-dynamic'

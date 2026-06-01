@@ -160,3 +160,4 @@ export default function BookingPage() {
     </div>
   )
 }
+export const dynamic = 'force-dynamic'

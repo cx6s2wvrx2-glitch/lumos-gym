@@ -178,3 +178,4 @@ export default function RequestsPage() {
     </div>
   )
 }
+export const dynamic = 'force-dynamic'
