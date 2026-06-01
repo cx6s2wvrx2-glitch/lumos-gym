@@ -73,3 +73,4 @@ function MembershipForm() {
 export default function MembershipPage() {
   return <Suspense><MembershipForm /></Suspense>
 }
+export const dynamic = 'force-dynamic'

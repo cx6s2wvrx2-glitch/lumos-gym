@@ -17,3 +17,4 @@ export default function PaymentFailedPage() {
     </div>
   )
 }
+export const dynamic = 'force-dynamic'

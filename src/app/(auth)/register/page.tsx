@@ -236,3 +236,4 @@ function RegisterForm() {
 export default function RegisterPage() {
   return <Suspense><RegisterForm /></Suspense>
 }
+export const dynamic = 'force-dynamic'
