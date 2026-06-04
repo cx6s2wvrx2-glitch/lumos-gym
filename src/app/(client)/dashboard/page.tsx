@@ -109,7 +109,7 @@ export default function DashboardPage() {
               <Clock size={18} color="#D4A843" />Οι Ώρες μου
             </h2>
             {membership && (
-              <Link href="/booking" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 16px',borderRadius:'8px',textDecoration:'none',fontSize:'0.875rem',display:'flex',alignItems:'center',gap:'4px'}}>
+              <Link href="/booking"   style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 16px',borderRadius:'8px',textDecoration:'none',fontSize:'0.875rem',display:'flex',alignItems:'center',gap:'4px'}}>
                 <Plus size={14} />Επεξεργασία
               </Link>
             )}
@@ -119,7 +119,7 @@ export default function DashboardPage() {
             <div style={{textAlign:'center',padding:'32px'}}>
               <p style={{color:'#888888',marginBottom:'16px'}}>Δεν έχεις κλείσει ώρες ακόμα.</p>
               {membership && (
-                <Link href="/booking" style={{color:'#D4A843',fontWeight:'600',textDecoration:'none'}}>Κλείσε τις ώρες σου →</Link>
+                <Link href="/booking"   style={{color:'#D4A843',fontWeight:'600',textDecoration:'none'}}>Κλείσε τις ώρες σου →</Link>
               )}
             </div>
           ) : (
@@ -134,7 +134,14 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div style={{background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px'}}>
+        <div style={{background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px',marginBottom:'16px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <div>
+            <p style={{color:'#D4A843',fontSize:'0.875rem',fontWeight:'600',margin:'0 0 4px'}}>Η Καρτέλα μου</p>
+            <p style={{color:'#888888',fontSize:'0.75rem',margin:0}}>Δες την πρόοδό σου, τις ασκήσεις και τα στατιστικά σου</p>
+          </div>
+          <a href="/progress" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 16px',borderRadius:'8px',textDecoration:'none',fontSize:'0.875rem',whiteSpace:'nowrap'}}>Προβολή →</a>
+        </div>
+                <div style={{background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px'}}>
           <p style={{color:'#D4A843',fontSize:'0.75rem',fontWeight:'600',marginBottom:'4px'}}>Πολιτική Ακύρωσης</p>
           <p style={{color:'#888888',fontSize:'0.75rem',lineHeight:'1.5',margin:0}}>Τα μαθήματα δεν αναπληρώνονται εάν ακυρωθούν τελευταία στιγμή, εκτός λόγων υγείας.</p>
         </div>
