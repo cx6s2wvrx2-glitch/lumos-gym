@@ -22,7 +22,7 @@ export default function LandingPage() {
           </div>
           <h1 className="text-5xl sm:text-7xl font-bold text-[#F5F5F5] mb-6 leading-tight">
             Προπόνηση που<br />
-            <span className="text-[#D4A843]">αλλάζει αποτελέσματα</span>
+            <span className="text-[#D4A843]">φέρνει αποτελέσματα και αλλάζει ζωές</span>
           </h1>
           <p className="text-[#888888] text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
             Μικρά groups 2–3 ατόμων, σταθερές εβδομαδιαίες ώρες, προσωπική καθοδήγηση.

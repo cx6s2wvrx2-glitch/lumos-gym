@@ -2,22 +2,41 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { Check, Loader2, AlertCircle, ArrowLeft } from 'lucide-react'
+import { Check, Loader2, AlertCircle, ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 
-const DAY_NAMES = { 1:'Δευτέρα', 2:'Τρίτη', 3:'Τετάρτη', 4:'Πέμπτη', 5:'Παρασκευή' }
+const DAY_NAMES = { 0:'Κυριακή', 1:'Δευτέρα', 2:'Τρίτη', 3:'Τετάρτη', 4:'Πέμπτη', 5:'Παρασκευή', 6:'Σάββατο' }
+const DAY_NAMES_SHORT = { 0:'ΚΥΡ', 1:'ΔΕΥ', 2:'ΤΡΙ', 3:'ΤΕΤ', 4:'ΠΕΜ', 5:'ΠΑΡ', 6:'ΣΑΒ' }
+const MONTH_NAMES = ['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος']
+const GREEK_HOLIDAYS = ['01-01','01-06','03-25','04-18','04-21','05-01','06-09','08-15','10-28','12-25','12-26']
+
+function isHoliday(date: Date) {
+  const mm = String(date.getMonth() + 1).padStart(2, '0')
+  const dd = String(date.getDate()).padStart(2, '0')
+  return GREEK_HOLIDAYS.includes(`${mm}-${dd}`)
+}
+
+function isWeekend(date: Date) {
+  return date.getDay() === 0 || date.getDay() === 6
+}
+
+function isAvailable(date: Date) {
+  return !isWeekend(date) && !isHoliday(date)
+}
 
 export default function BookingPage() {
   const router = useRouter()
   const supabase = createClient()
-  const [slots, setSlots] = useState([])
-  const [myBookings, setMyBookings] = useState([])
+  const [slots, setSlots] = useState<any[]>([])
+  const [myBookings, setMyBookings] = useState<any[]>([])
   const [maxSlots, setMaxSlots] = useState(0)
   const [loading, setLoading] = useState(true)
-  const [booking, setBooking] = useState(null)
+  const [booking, setBooking] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
-  const [userId, setUserId] = useState(null)
+  const [userId, setUserId] = useState<string | null>(null)
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null)
+  const [currentMonth, setCurrentMonth] = useState(new Date())
 
   useEffect(() => { loadData() }, [])
 
@@ -35,42 +54,42 @@ export default function BookingPage() {
       .limit(1)
       .single()
 
-    if (mm?.membership?.sessions_per_week) {
-      setMaxSlots(mm.membership.sessions_per_week)
-    } else {
-      setMaxSlots(3)
-    }
+    setMaxSlots(mm?.membership?.sessions_per_week || 3)
 
     const { data: slotsData } = await supabase
-      .from('slot_availability')
+      .from('weekly_slots')
       .select('*')
       .eq('is_active', true)
-      .order('day_of_week')
       .order('time_start')
 
     setSlots(slotsData || [])
 
     const { data: bookingsData } = await supabase
       .from('bookings')
-      .select('slot_id')
+      .select('*, slot:weekly_slots(*)')
       .eq('member_id', data.user.id)
       .eq('status', 'active')
 
-    setMyBookings(bookingsData?.map(b => b.slot_id) || [])
+    setMyBookings(bookingsData || [])
     setLoading(false)
   }
 
-  const handleBook = async (slotId) => {
-    setBooking(slotId); setError(''); setSuccess('')
-    const { data, error } = await supabase.rpc('book_slot', {
-      p_member_id: userId,
-      p_slot_id: slotId,
+  const handleBook = async (slotId: string, date: Date) => {
+    const dateStr = date.toISOString().split('T')[0]
+    setBooking(`${slotId}-${dateStr}`)
+    setError('')
+    setSuccess('')
+
+    const { error } = await supabase.from('bookings').insert({
+      member_id: userId,
+      slot_id: slotId,
+      session_date: dateStr,
+      status: 'active',
     })
-    if (error || !data?.success) {
-      const msg = data?.error || error?.message || 'Κάτι πήγε στραβά.'
-      if (msg.includes('limit')) setError('Έχεις φτάσει τον μέγιστο αριθμό ωρών.')
-      else if (msg.includes('full')) setError('Αυτή η ώρα είναι πλήρης.')
-      else setError(msg)
+
+    if (error) {
+      if (error.code === '23505') setError('Έχεις ήδη κλείσει αυτή την ώρα.')
+      else setError('Κάτι πήγε στραβά.')
     } else {
       setSuccess('Η ώρα κλείστηκε! ✓')
       await loadData()
@@ -78,15 +97,38 @@ export default function BookingPage() {
     setBooking(null)
   }
 
-  const handleCancel = async (slotId) => {
-    setBooking(slotId); setError(''); setSuccess('')
-    await supabase.from('bookings')
-      .update({ status: 'cancelled', cancelled_at: new Date().toISOString() })
-      .eq('member_id', userId)
-      .eq('slot_id', slotId)
+  const handleCancel = async (bookingId: string) => {
+    setBooking(bookingId)
+    await supabase.from('bookings').update({ status: 'cancelled' }).eq('id', bookingId)
     setSuccess('Η ώρα ακυρώθηκε.')
     await loadData()
     setBooking(null)
+  }
+
+  const getDaysInMonth = (date: Date) => {
+    const year = date.getFullYear()
+    const month = date.getMonth()
+    const days = []
+    const firstDay = new Date(year, month, 1)
+    const lastDay = new Date(year, month + 1, 0)
+    for (let i = 0; i < firstDay.getDay(); i++) days.push(null)
+    for (let d = 1; d <= lastDay.getDate(); d++) days.push(new Date(year, month, d))
+    return days
+  }
+
+  const getSlotsForDay = (date: Date) => {
+    const dayOfWeek = date.getDay()
+    return slots.filter(s => s.day_of_week === dayOfWeek)
+  }
+
+  const getBookingForSlotDate = (slotId: string, date: Date) => {
+    const dateStr = date.toISOString().split('T')[0]
+    return myBookings.find(b => b.slot_id === slotId && b.session_date === dateStr)
+  }
+
+  const getBookingsForDate = (date: Date) => {
+    const dateStr = date.toISOString().split('T')[0]
+    return myBookings.filter(b => b.session_date === dateStr && b.status === 'active')
   }
 
   if (loading) return (
@@ -95,69 +137,133 @@ export default function BookingPage() {
     </div>
   )
 
-  const slotsByDay = slots.reduce((acc, slot) => {
-    if (!acc[slot.day_of_week]) acc[slot.day_of_week] = []
-    acc[slot.day_of_week].push(slot)
-    return acc
-  }, {})
+  const days = getDaysInMonth(currentMonth)
+  const today = new Date()
+  today.setHours(0,0,0,0)
 
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',padding:'24px'}}>
-      <div style={{maxWidth:'800px',margin:'0 auto'}}>
-        <div style={{marginBottom:'24px'}}>
-          <Link href="/dashboard" style={{color:'#888888',display:'inline-flex',alignItems:'center',gap:'4px',textDecoration:'none',marginBottom:'16px'}}>
-            <ArrowLeft size={16} />Πίσω
-          </Link>
-          <h1 style={{fontSize:'2rem',fontWeight:'bold',color:'#F5F5F5',marginBottom:'8px'}}>Κλείσε τις Ώρες σου</h1>
-          <div style={{display:'inline-flex',alignItems:'center',gap:'12px',background:'rgba(212,168,67,0.1)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'8px',padding:'8px 16px'}}>
-            <span style={{color:'#D4A843',fontSize:'0.875rem',fontWeight:'600'}}>{myBookings.length}/{maxSlots} ώρες επιλεγμένες</span>
-          </div>
-        </div>
+      <div style={{maxWidth:'900px',margin:'0 auto'}}>
+        <Link href="/dashboard" style={{color:'#888888',display:'inline-flex',alignItems:'center',gap:'4px',textDecoration:'none',marginBottom:'24px'}}>
+          <ArrowLeft size={16} />Πίσω
+        </Link>
+
+        <h1 style={{fontSize:'2rem',fontWeight:'bold',color:'#F5F5F5',marginBottom:'8px'}}>Κλείσε τις Προπονήσεις σου</h1>
+        <p style={{color:'#888888',marginBottom:'24px'}}>Επίλεξε ημέρα και ώρα για τον μήνα</p>
 
         {error && <div style={{background:'rgba(239,68,68,0.1)',border:'1px solid rgba(239,68,68,0.2)',borderRadius:'12px',padding:'12px 16px',marginBottom:'16px',display:'flex',alignItems:'center',gap:'8px'}}><AlertCircle size={16} color="#F87171" /><p style={{color:'#F87171',fontSize:'0.875rem',margin:0}}>{error}</p></div>}
         {success && <div style={{background:'rgba(34,197,94,0.1)',border:'1px solid rgba(34,197,94,0.2)',borderRadius:'12px',padding:'12px 16px',marginBottom:'16px',display:'flex',alignItems:'center',gap:'8px'}}><Check size={16} color="#22C55E" /><p style={{color:'#22C55E',fontSize:'0.875rem',margin:0}}>{success}</p></div>}
 
-        <div style={{display:'flex',flexDirection:'column',gap:'32px'}}>
-          {[1,2,3,4,5].map(day => (
-            <div key={day}>
-              <h3 style={{color:'#D4A843',fontSize:'1rem',fontWeight:'600',marginBottom:'12px',textTransform:'uppercase',letterSpacing:'0.05em'}}>{DAY_NAMES[day]}</h3>
-              <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(150px,1fr))',gap:'8px'}}>
-                {(slotsByDay[day] || []).map((slot) => {
-                  const isBooked = myBookings.includes(slot.id)
-                  const isFull = slot.availability_status === 'full' && !isBooked
-                  const isNearlyFull = slot.availability_status === 'nearly_full'
-                  const isLoading = booking === slot.id
-                  const cantBook = !isBooked && myBookings.length >= maxSlots
+        <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'24px',marginBottom:'24px'}}>
+          <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'20px'}}>
+            <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth()-1))} style={{background:'#141414',border:'1px solid #2A2A2A',borderRadius:'8px',padding:'8px',cursor:'pointer',color:'#F5F5F5',display:'flex'}}>
+              <ChevronLeft size={20} />
+            </button>
+            <h2 style={{color:'#F5F5F5',fontWeight:'600',fontSize:'1.25rem'}}>{MONTH_NAMES[currentMonth.getMonth()]} {currentMonth.getFullYear()}</h2>
+            <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth()+1))} style={{background:'#141414',border:'1px solid #2A2A2A',borderRadius:'8px',padding:'8px',cursor:'pointer',color:'#F5F5F5',display:'flex'}}>
+              <ChevronRight size={20} />
+            </button>
+          </div>
 
-                  return (
-                    <button key={slot.id}
-                      onClick={() => isBooked ? handleCancel(slot.id) : handleBook(slot.id)}
-                      disabled={isFull || isLoading || cantBook}
-                      style={{padding:'16px',borderRadius:'12px',textAlign:'left',border:isBooked?'2px solid #D4A843':isFull?'1px solid #1A1A1A':'1px solid #2A2A2A',background:isBooked?'rgba(212,168,67,0.15)':isFull?'#0F0F0F':'#141414',cursor:isFull||cantBook?'not-allowed':'pointer',opacity:isFull?0.4:cantBook&&!isBooked?0.5:1,transition:'all 0.2s'}}>
-                      {isLoading ? (
-                        <div style={{display:'flex',justifyContent:'center'}}><Loader2 size={20} color="#D4A843" className="animate-spin" /></div>
-                      ) : (
-                        <>
-                          <p style={{color:isBooked?'#D4A843':'#F5F5F5',fontWeight:'700',fontSize:'1.25rem',margin:'0 0 6px'}}>{slot.time_start?.substring(0,5)}</p>
-                          <p style={{fontSize:'0.7rem',margin:'0 0 2px',color:isFull?'#EF4444':isNearlyFull?'#F59E0B':'#22C55E'}}>{isFull?'● Πλήρες':isNearlyFull?'● Σχεδόν πλήρες':'● Διαθέσιμο'}</p>
-                          <p style={{color:'#888888',fontSize:'0.7rem',margin:0}}>{slot.booked_count}/{slot.capacity} θέσεις</p>
-                          {isBooked && <p style={{color:'#D4A843',fontSize:'0.7rem',margin:'6px 0 0',fontWeight:'700'}}>✓ Κλεισμένο</p>}
-                        </>
-                      )}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          ))}
+          <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:'4px',marginBottom:'8px'}}>
+            {['ΔΕΥ','ΤΡΙ','ΤΕΤ','ΠΕΜ','ΠΑΡ','ΣΑΒ','ΚΥΡ'].map(d => (
+              <div key={d} style={{textAlign:'center',color:'#888888',fontSize:'0.75rem',fontWeight:'600',padding:'4px'}}>{d}</div>
+            ))}
+          </div>
+
+          <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:'4px'}}>
+            {days.map((day, i) => {
+              if (!day) return <div key={i} />
+              const available = isAvailable(day)
+              const isPast = day < today
+              const isSelected = selectedDate?.toDateString() === day.toDateString()
+              const dayBookings = getBookingsForDate(day)
+              const hasBookings = dayBookings.length > 0
+
+              return (
+                <button key={i} onClick={() => available && !isPast && setSelectedDate(day)}
+                  disabled={!available || isPast}
+                  style={{
+                    padding:'8px 4px',borderRadius:'8px',textAlign:'center',
+                    border: isSelected ? '2px solid #D4A843' : hasBookings ? '1px solid #22C55E' : '1px solid transparent',
+                    background: isSelected ? 'rgba(212,168,67,0.2)' : hasBookings ? 'rgba(34,197,94,0.1)' : 'transparent',
+                    cursor: available && !isPast ? 'pointer' : 'not-allowed',
+                    opacity: isPast || !available ? 0.3 : 1,
+                  }}>
+                  <span style={{color: isSelected ? '#D4A843' : hasBookings ? '#22C55E' : '#F5F5F5', fontSize:'0.875rem', fontWeight: isSelected ? '700' : '400'}}>
+                    {day.getDate()}
+                  </span>
+                  {hasBookings && <div style={{width:'4px',height:'4px',background:'#22C55E',borderRadius:'50%',margin:'2px auto 0'}} />}
+                  {isHoliday(day) && <div style={{fontSize:'0.5rem',color:'#EF4444'}}>αργία</div>}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        <div style={{marginTop:'32px',background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px'}}>
+        {selectedDate && (
+          <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'24px'}}>
+            <h3 style={{color:'#D4A843',fontWeight:'600',marginBottom:'16px'}}>
+              {DAY_NAMES[selectedDate.getDay()]} {selectedDate.getDate()} {MONTH_NAMES[selectedDate.getMonth()]}
+            </h3>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(140px,1fr))',gap:'8px'}}>
+              {getSlotsForDay(selectedDate).map(slot => {
+                const booking = getBookingForSlotDate(slot.id, selectedDate)
+                const isLoading = booking ? booking === slot.id : false
+
+                return (
+                  <button key={slot.id}
+                    onClick={() => booking ? handleCancel(booking.id) : handleBook(slot.id, selectedDate)}
+                    style={{
+                      padding:'16px',borderRadius:'12px',textAlign:'left',
+                      border: booking ? '2px solid #D4A843' : '1px solid #2A2A2A',
+                      background: booking ? 'rgba(212,168,67,0.15)' : '#141414',
+                      cursor:'pointer',
+                    }}>
+                    <p style={{color: booking ? '#D4A843' : '#F5F5F5',fontWeight:'700',fontSize:'1.25rem',margin:'0 0 4px'}}>
+                      {slot.time_start?.substring(0,5)}
+                    </p>
+                    {booking
+                      ? <p style={{color:'#D4A843',fontSize:'0.7rem',margin:0,fontWeight:'600'}}>✓ Κλεισμένο — Πάτα για ακύρωση</p>
+                      : <p style={{color:'#22C55E',fontSize:'0.7rem',margin:0}}>● Διαθέσιμο</p>
+                    }
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {myBookings.filter(b => b.status === 'active').length > 0 && (
+          <div style={{marginTop:'24px',background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'24px'}}>
+            <h3 style={{color:'#F5F5F5',fontWeight:'600',marginBottom:'16px'}}>Οι Προπονήσεις μου αυτόν τον μήνα</h3>
+            <div style={{display:'flex',flexDirection:'column',gap:'8px'}}>
+              {myBookings
+                .filter(b => b.status === 'active')
+                .sort((a,b) => new Date(a.session_date).getTime() - new Date(b.session_date).getTime())
+                .map(b => (
+                  <div key={b.id} style={{display:'flex',justifyContent:'space-between',alignItems:'center',background:'#141414',borderRadius:'10px',padding:'12px 16px'}}>
+                    <div>
+                      <p style={{color:'#F5F5F5',fontWeight:'500',margin:'0 0 2px'}}>
+                        {new Date(b.session_date).toLocaleDateString('el-GR', {weekday:'long',day:'numeric',month:'long'})}
+                      </p>
+                      <p style={{color:'#D4A843',fontSize:'0.875rem',margin:0}}>{b.slot?.time_start?.substring(0,5)}</p>
+                    </div>
+                    <button onClick={() => handleCancel(b.id)}
+                      style={{color:'#EF4444',background:'transparent',border:'1px solid rgba(239,68,68,0.3)',borderRadius:'8px',padding:'4px 12px',cursor:'pointer',fontSize:'0.75rem'}}>
+                      Ακύρωση
+                    </button>
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
+
+        <div style={{marginTop:'24px',background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px'}}>
           <p style={{color:'#D4A843',fontSize:'0.75rem',fontWeight:'600',marginBottom:'4px'}}>📌 Σημαντικό</p>
-          <p style={{color:'#888888',fontSize:'0.75rem',lineHeight:'1.5',margin:0}}>Οι ώρες είναι σταθερές και εβδομαδιαίες. Για αλλαγές, στέλνεις αίτημα προς έγκριση.</p>
+          <p style={{color:'#888888',fontSize:'0.75rem',lineHeight:'1.5',margin:0}}>Κλείσε τις προπονήσεις σου για όλο τον μήνα. Σε αργίες δεν γίνονται μαθήματα. Για αλλαγές στέλνεις αίτημα.</p>
         </div>
       </div>
     </div>
   )
 }
-export const dynamic = 'force-dynamic'
