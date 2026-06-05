@@ -1,8 +1,17 @@
+'use client'
+import { useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Users, Clock, Shield, Star } from 'lucide-react'
 
 export default function LandingPage() {
+  useEffect(() => {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal,.reveal-scale').forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A'}}>
       <nav style={{position:'fixed',top:0,left:0,right:0,zIndex:50,background:'rgba(10,10,10,0.8)',backdropFilter:'blur(12px)',borderBottom:'1px solid #2A2A2A'}}>
@@ -65,7 +74,7 @@ export default function LandingPage() {
             {value:'5',label:'Ημέρες την εβδομάδα'},
             {value:'100%',label:'Προσωπική καθοδήγηση'},
           ].map(stat => (
-            <div key={stat.label} style={{textAlign:'center'}}>
+            <div key={stat.label} className={`reveal d${[stat.label].indexOf(stat.label)+1}`} style={{textAlign:'center'}}>
               <div style={{fontSize:'3rem',fontWeight:'900',color:'#D4A843',marginBottom:'8px'}}>{stat.value}</div>
               <div style={{color:'#888888'}}>{stat.label}</div>
             </div>
@@ -85,7 +94,7 @@ export default function LandingPage() {
               {step:'02',icon:<Shield size={28} />,title:'Πληρωμή Online',desc:'Ασφαλής πληρωμή μέσω Stripe. Μηνιαία συνδρομή.'},
               {step:'03',icon:<Clock size={28} />,title:'Κλείσε τις Ώρες σου',desc:'Διάλεξε τις ώρες σου για όλο τον μήνα. Πρωινές και απογευματινές.'},
             ].map(item => (
-              <div key={item.step} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',position:'relative',overflow:'hidden'}}>
+              <div key={item.step} className='reveal-scale' style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',position:'relative',overflow:'hidden'}}>
                 <div style={{position:'absolute',top:'16px',right:'16px',fontSize:'4rem',fontWeight:'900',color:'#2A2A2A'}}>{item.step}</div>
                 <div style={{color:'#D4A843',marginBottom:'16px'}}>{item.icon}</div>
                 <h3 style={{color:'#F5F5F5',fontWeight:'700',fontSize:'1.25rem',marginBottom:'12px'}}>{item.title}</h3>
@@ -180,7 +189,26 @@ export default function LandingPage() {
       <style>{`
         @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
         @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-10px)} }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(60px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeInLeft { from{opacity:0;transform:translateX(-60px)} to{opacity:1;transform:translateX(0)} }
+        @keyframes scaleIn { from{opacity:0;transform:scale(0.85)} to{opacity:1;transform:scale(1)} }
+        .reveal { opacity:0; transition: all 0.9s cubic-bezier(0.16,1,0.3,1); transform: translateY(60px); }
+        .reveal.visible { opacity:1; transform: translateY(0); }
+        .reveal-scale { opacity:0; transition: all 0.9s cubic-bezier(0.16,1,0.3,1); transform: scale(0.85); }
+        .reveal-scale.visible { opacity:1; transform: scale(1); }
+        .d1 { transition-delay: 0.1s; }
+        .d2 { transition-delay: 0.2s; }
+        .d3 { transition-delay: 0.3s; }
+        .d4 { transition-delay: 0.4s; }
       `}</style>
+      <script dangerouslySetInnerHTML={{__html: `
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+        }, {threshold:0.15});
+        document.addEventListener('DOMContentLoaded', () => {
+          document.querySelectorAll('.reveal,.reveal-scale').forEach(el => obs.observe(el));
+        });
+      `}} />
     </div>
   )
 }
