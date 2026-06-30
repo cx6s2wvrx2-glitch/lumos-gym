@@ -52,6 +52,17 @@ export default function AdminPage() {
     return acc
   }, {})
 
+  // Map each weekly slot -> unique member names with an ACTIVE booking on it
+  const namesBySlot = {}
+  members.forEach((m) => {
+    (m.bookings || []).forEach((b) => {
+      if (b.status !== 'active') return
+      if (!b.slot_id) return
+      if (!namesBySlot[b.slot_id]) namesBySlot[b.slot_id] = new Set()
+      namesBySlot[b.slot_id].add(m.full_name || m.email || '—')
+    })
+  })
+
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A'}}>
       <nav style={{borderBottom:'1px solid #2A2A2A',padding:'16px 24px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
@@ -138,19 +149,31 @@ export default function AdminPage() {
               <div key={day}>
                 <h3 style={{color:'#D4A843',fontSize:'1rem',fontWeight:'600',marginBottom:'12px',textTransform:'uppercase',letterSpacing:'0.05em'}}>{DAY_NAMES[day]}</h3>
                 <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(180px,1fr))',gap:'8px'}}>
-                  {(slotsByDay[day] || []).map(slot => (
-                    <div key={slot.id} style={{background:'#1C1C1C',border:`1px solid ${slot.availability_status==='full'?'#EF4444':slot.availability_status==='nearly_full'?'#F59E0B':'#2A2A2A'}`,borderRadius:'12px',padding:'16px'}}>
-                      <p style={{color:'#F5F5F5',fontWeight:'700',fontSize:'1.25rem',margin:'0 0 8px'}}>{slot.time_start?.substring(0,5)}</p>
-                      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
-                        <span style={{color:slot.availability_status==='full'?'#EF4444':slot.availability_status==='nearly_full'?'#F59E0B':'#22C55E',fontSize:'0.75rem',fontWeight:'600'}}>
-                          {slot.booked_count}/{slot.capacity}
-                        </span>
-                        <span style={{color:'#888888',fontSize:'0.75rem'}}>
-                          {slot.availability_status==='full'?'Πλήρες':slot.availability_status==='nearly_full'?'Σχεδόν πλήρες':'Διαθέσιμο'}
-                        </span>
+                  {(slotsByDay[day] || []).map(slot => {
+                    const people = [...(namesBySlot[slot.id] || [])]
+                    const count = people.length
+                    const cap = slot.capacity
+                    const status = count >= cap ? 'full' : count >= cap - 1 ? 'nearly_full' : 'available'
+                    const color = status==='full' ? '#EF4444' : status==='nearly_full' ? '#F59E0B' : '#22C55E'
+                    return (
+                      <div key={slot.id} style={{background:'#1C1C1C',border:`1px solid ${status==='full'?'#EF4444':status==='nearly_full'?'#F59E0B':'#2A2A2A'}`,borderRadius:'12px',padding:'16px'}}>
+                        <p style={{color:'#F5F5F5',fontWeight:'700',fontSize:'1.25rem',margin:'0 0 8px'}}>{slot.time_start?.substring(0,5)}</p>
+                        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom: count>0 ? '10px' : '0'}}>
+                          <span style={{color,fontSize:'0.75rem',fontWeight:'600'}}>{count}/{cap} άτομα</span>
+                          <span style={{color:'#888888',fontSize:'0.75rem'}}>
+                            {status==='full'?'Πλήρες':status==='nearly_full'?'Σχεδόν πλήρες':'Διαθέσιμο'}
+                          </span>
+                        </div>
+                        {count > 0 && (
+                          <div style={{display:'flex',flexDirection:'column',gap:'4px'}}>
+                            {people.map(name => (
+                              <span key={name} style={{color:'#F5F5F5',fontSize:'0.8rem',background:'#141414',borderRadius:'6px',padding:'4px 8px'}}>{name}</span>
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
               </div>
             ))}
