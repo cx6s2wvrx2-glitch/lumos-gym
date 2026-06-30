@@ -97,6 +97,7 @@ export default function BookingPage() {
 
     if (error) {
       if (error.code === '23505') setError('Έχεις ήδη κλείσει αυτή την ώρα.')
+      else if ((error.message || '').includes('SLOT_FULL')) setError('Αυτή η ώρα είναι γεμάτη. Διάλεξε άλλη ώρα.')
       else setError('Κάτι πήγε στραβά.')
     } else {
       setSuccess('Η ώρα κλείστηκε! ✓')
