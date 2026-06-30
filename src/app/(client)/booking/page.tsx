@@ -10,6 +10,14 @@ const DAY_NAMES_SHORT = { 0:'ΚΥΡ', 1:'ΔΕΥ', 2:'ΤΡΙ', 3:'ΤΕΤ', 4:'Π�
 const MONTH_NAMES = ['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος']
 const GREEK_HOLIDAYS = ['01-01','01-06','03-25','04-18','04-21','05-01','06-09','08-15','10-28','12-25','12-26']
 
+// Format a Date as YYYY-MM-DD using LOCAL date parts (avoids UTC off-by-one shift)
+function toDateStr(date: Date) {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
 function isHoliday(date: Date) {
   const mm = String(date.getMonth() + 1).padStart(2, '0')
   const dd = String(date.getDate()).padStart(2, '0')
@@ -75,7 +83,7 @@ export default function BookingPage() {
   }
 
   const handleBook = async (slotId: string, date: Date) => {
-    const dateStr = date.toISOString().split('T')[0]
+    const dateStr = toDateStr(date)
     setBooking(`${slotId}-${dateStr}`)
     setError('')
     setSuccess('')
@@ -111,7 +119,8 @@ export default function BookingPage() {
     const days = []
     const firstDay = new Date(year, month, 1)
     const lastDay = new Date(year, month + 1, 0)
-    for (let i = 0; i < firstDay.getDay(); i++) days.push(null)
+    const startOffset = (firstDay.getDay() + 6) % 7
+    for (let i = 0; i < startOffset; i++) days.push(null)
     for (let d = 1; d <= lastDay.getDate(); d++) days.push(new Date(year, month, d))
     return days
   }
@@ -122,12 +131,12 @@ export default function BookingPage() {
   }
 
   const getBookingForSlotDate = (slotId: string, date: Date) => {
-    const dateStr = date.toISOString().split('T')[0]
+    const dateStr = toDateStr(date)
     return myBookings.find(b => b.slot_id === slotId && b.session_date === dateStr)
   }
 
   const getBookingsForDate = (date: Date) => {
-    const dateStr = date.toISOString().split('T')[0]
+    const dateStr = toDateStr(date)
     return myBookings.filter(b => b.session_date === dateStr && b.status === 'active')
   }
 
@@ -245,7 +254,7 @@ export default function BookingPage() {
                   <div key={b.id} style={{display:'flex',justifyContent:'space-between',alignItems:'center',background:'#141414',borderRadius:'10px',padding:'12px 16px'}}>
                     <div>
                       <p style={{color:'#F5F5F5',fontWeight:'500',margin:'0 0 2px'}}>
-                        {new Date(b.session_date).toLocaleDateString('el-GR', {weekday:'long',day:'numeric',month:'long'})}
+                        {new Date(b.session_date + 'T00:00:00').toLocaleDateString('el-GR', {weekday:'long',day:'numeric',month:'long'})}
                       </p>
                       <p style={{color:'#D4A843',fontSize:'0.875rem',margin:0}}>{b.slot?.time_start?.substring(0,5)}</p>
                     </div>
