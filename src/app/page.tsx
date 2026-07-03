@@ -113,6 +113,22 @@ export default function LandingPage() {
           </div>
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'24px'}}>
             <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',display:'flex',flexDirection:'column'}}>
+              <p style={{color:'#D4A843',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>LUMOS 1x</p>
+              <div style={{marginBottom:'24px'}}>
+                <span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€50</span>
+                <span style={{color:'#888888'}}>/μήνα</span>
+              </div>
+              <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
+                {['1 session / εβδομάδα','Small group (max 3)','Personal coaching'].map(f => (
+                  <li key={f} style={{display:'flex',alignItems:'center',gap:'8px',color:'#888888',marginBottom:'8px'}}>
+                    <Star size={14} color="#D4A843" />{f}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/register?plan=lumos-1x" style={{textAlign:'center',border:'1px solid #D4A843',color:'#D4A843',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'600'}}>Επίλεξε</Link>
+            </div>
+
+            <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',display:'flex',flexDirection:'column'}}>
               <p style={{color:'#D4A843',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>LUMOS 2x</p>
               <div style={{marginBottom:'24px'}}>
                 <span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€75</span>
