@@ -1,9 +1,8 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
-import { Users, Calendar, CreditCard, LogOut, Loader2 } from 'lucide-react'
+import { Users, Calendar, CreditCard, LogOut, Loader2, Banknote } from 'lucide-react'
 
 const DAY_NAMES = { 1:'Δευτέρα', 2:'Τρίτη', 3:'Τετάρτη', 4:'Πέμπτη', 5:'Παρασκευή' }
 
@@ -14,7 +13,12 @@ export default function AdminPage() {
   const [stats, setStats] = useState({ totalMembers:0, activeMembers:0, totalBookings:0 })
   const [members, setMembers] = useState([])
   const [slots, setSlots] = useState([])
+  const [memberships, setMemberships] = useState([])
   const [activeTab, setActiveTab] = useState('overview')
+  const [cashClient, setCashClient] = useState('')
+  const [cashPackage, setCashPackage] = useState('')
+  const [cashMsg, setCashMsg] = useState('')
+  const [cashBusy, setCashBusy] = useState(false)
 
   useEffect(() => { loadData() }, [])
 
@@ -31,6 +35,9 @@ export default function AdminPage() {
     const { data: slotsData } = await supabase.from('slot_availability').select('*').order('day_of_week').order('time_start')
     setSlots(slotsData || [])
 
+    const { data: mps } = await supabase.from('memberships').select('*').gt('price_cents', 0).order('price_cents')
+    setMemberships(mps || [])
+
     const activeM = profilesData?.filter(m => m.member_memberships?.some(mm => mm.status === 'active')).length || 0
     const totalB = profilesData?.reduce((acc, m) => acc + (m.bookings?.filter(b => b.status === 'active').length || 0), 0) || 0
 
@@ -39,6 +46,28 @@ export default function AdminPage() {
   }
 
   const handleLogout = async () => { await supabase.auth.signOut(); router.push('/') }
+
+  const activateCash = async () => {
+    setCashMsg('')
+    if (!cashClient || !cashPackage) { setCashMsg('Διάλεξε πελάτη και πακέτο.'); return }
+    setCashBusy(true)
+    const now = new Date()
+    const next = new Date(now); next.setMonth(next.getMonth() + 1)
+    try {
+      const { data: existing } = await supabase.from('member_memberships').select('id').eq('member_id', cashClient).eq('status', 'active').limit(1)
+      if (existing && existing.length > 0) {
+        await supabase.from('member_memberships').update({ membership_id: cashPackage, status: 'active', started_at: now.toISOString(), next_billing_date: next.toISOString(), stripe_subscription_id: null, updated_at: now.toISOString() }).eq('id', existing[0].id)
+      } else {
+        await supabase.from('member_memberships').insert({ member_id: cashClient, membership_id: cashPackage, status: 'active', started_at: now.toISOString(), next_billing_date: next.toISOString(), created_at: now.toISOString(), updated_at: now.toISOString() })
+      }
+      setCashMsg('Ενεργοποιήθηκε. Ο πελάτης έχει τώρα πρόσβαση και μπορεί να κλείνει ώρες.')
+      setCashClient(''); setCashPackage('')
+      await loadData()
+    } catch (e) {
+      setCashMsg('Κάτι πήγε στραβά. Δοκίμασε ξανά.')
+    }
+    setCashBusy(false)
+  }
 
   if (loading) return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',alignItems:'center',justifyContent:'center'}}>
@@ -63,6 +92,15 @@ export default function AdminPage() {
     })
   })
 
+  const times = [...new Set(slots.map(s => s.time_start))].sort()
+  const dayCols = [1,2,3,4,5]
+  const slotAt = (d, t) => slots.find(s => s.day_of_week === d && s.time_start === t)
+
+  const thStyle = { padding:'10px 8px', background:'#141414', color:'#D4A843', fontSize:'0.8rem', fontWeight:'700', border:'1px solid #2A2A2A', textTransform:'uppercase', letterSpacing:'0.03em' }
+  const timeCellStyle = { padding:'10px 8px', background:'#141414', color:'#F5F5F5', fontSize:'0.95rem', fontWeight:'700', border:'1px solid #2A2A2A', textAlign:'center', whiteSpace:'nowrap' }
+  const gridCellStyle = { padding:'6px', border:'1px solid #2A2A2A', verticalAlign:'top', minWidth:'130px' }
+  const nameChipStyle = { background:'rgba(212,168,67,0.12)', color:'#F5F5F5', fontSize:'0.78rem', borderRadius:'6px', padding:'4px 8px', marginBottom:'4px', lineHeight:'1.2' }
+
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A'}}>
       <nav style={{borderBottom:'1px solid #2A2A2A',padding:'16px 24px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
@@ -73,10 +111,10 @@ export default function AdminPage() {
       </nav>
 
       <div style={{maxWidth:'1200px',margin:'0 auto',padding:'32px 24px'}}>
-        <div style={{display:'flex',gap:'8px',marginBottom:'32px',borderBottom:'1px solid #2A2A2A',paddingBottom:'0'}}>
-          {['overview','members','schedule'].map(tab => (
-            <button key={tab} onClick={() => setActiveTab(tab)} style={{padding:'10px 20px',background:'transparent',border:'none',cursor:'pointer',color:activeTab===tab?'#D4A843':'#888888',fontWeight:activeTab===tab?'600':'400',borderBottom:activeTab===tab?'2px solid #D4A843':'2px solid transparent',fontSize:'0.875rem',textTransform:'capitalize'}}>
-              {tab === 'overview' ? 'Επισκόπηση' : tab === 'members' ? 'Μέλη' : 'Πρόγραμμα'}
+        <div style={{display:'flex',gap:'8px',marginBottom:'32px',borderBottom:'1px solid #2A2A2A',paddingBottom:'0',flexWrap:'wrap'}}>
+          {['overview','members','schedule','cash'].map(tab => (
+            <button key={tab} onClick={() => setActiveTab(tab)} style={{padding:'10px 20px',background:'transparent',border:'none',cursor:'pointer',color:activeTab===tab?'#D4A843':'#888888',fontWeight:activeTab===tab?'600':'400',borderBottom:activeTab===tab?'2px solid #D4A843':'2px solid transparent',fontSize:'0.875rem'}}>
+              {tab === 'overview' ? 'Επισκόπηση' : tab === 'members' ? 'Μέλη' : tab === 'schedule' ? 'Πρόγραμμα' : 'Μετρητά'}
             </button>
           ))}
         </div>
@@ -132,11 +170,6 @@ export default function AdminPage() {
                       ))}
                     </div>
                   )}
-                  {member.health_notes && (
-                    <p style={{color:'#888888',fontSize:'0.75rem',marginTop:'8px',background:'#141414',padding:'8px',borderRadius:'8px'}}>
-                      📋 {member.health_notes}
-                    </p>
-                  )}
                 </div>
               )
             })}
@@ -144,39 +177,68 @@ export default function AdminPage() {
         )}
 
         {activeTab === 'schedule' && (
-          <div style={{display:'flex',flexDirection:'column',gap:'24px'}}>
-            {[1,2,3,4,5].map(day => (
-              <div key={day}>
-                <h3 style={{color:'#D4A843',fontSize:'1rem',fontWeight:'600',marginBottom:'12px',textTransform:'uppercase',letterSpacing:'0.05em'}}>{DAY_NAMES[day]}</h3>
-                <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(180px,1fr))',gap:'8px'}}>
-                  {(slotsByDay[day] || []).map(slot => {
-                    const people = [...(namesBySlot[slot.id] || [])]
-                    const count = people.length
-                    const cap = slot.capacity
-                    const status = count >= cap ? 'full' : count >= cap - 1 ? 'nearly_full' : 'available'
-                    const color = status==='full' ? '#EF4444' : status==='nearly_full' ? '#F59E0B' : '#22C55E'
-                    return (
-                      <div key={slot.id} style={{background:'#1C1C1C',border:`1px solid ${status==='full'?'#EF4444':status==='nearly_full'?'#F59E0B':'#2A2A2A'}`,borderRadius:'12px',padding:'16px'}}>
-                        <p style={{color:'#F5F5F5',fontWeight:'700',fontSize:'1.25rem',margin:'0 0 8px'}}>{slot.time_start?.substring(0,5)}</p>
-                        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom: count>0 ? '10px' : '0'}}>
-                          <span style={{color,fontSize:'0.75rem',fontWeight:'600'}}>{count}/{cap} άτομα</span>
-                          <span style={{color:'#888888',fontSize:'0.75rem'}}>
-                            {status==='full'?'Πλήρες':status==='nearly_full'?'Σχεδόν πλήρες':'Διαθέσιμο'}
-                          </span>
-                        </div>
-                        {count > 0 && (
-                          <div style={{display:'flex',flexDirection:'column',gap:'4px'}}>
-                            {people.map(name => (
-                              <span key={name} style={{color:'#F5F5F5',fontSize:'0.8rem',background:'#141414',borderRadius:'6px',padding:'4px 8px'}}>{name}</span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
+          <div style={{overflowX:'auto'}}>
+            <table style={{width:'100%',borderCollapse:'collapse',minWidth:'820px'}}>
+              <thead>
+                <tr>
+                  <th style={thStyle}>ΩΡΑ</th>
+                  {dayCols.map(d => <th key={d} style={thStyle}>{DAY_NAMES[d]}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {times.map(t => (
+                  <tr key={t}>
+                    <td style={timeCellStyle}>{t?.substring(0,5)}</td>
+                    {dayCols.map(d => {
+                      const slot = slotAt(d, t)
+                      const people = slot ? [...(namesBySlot[slot.id] || [])] : []
+                      return (
+                        <td key={d} style={gridCellStyle}>
+                          {people.length > 0
+                            ? people.map(n => <div key={n} style={nameChipStyle}>{n}</div>)
+                            : <span style={{color:'#333',fontSize:'0.8rem'}}>—</span>}
+                        </td>
+                      )
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style={{color:'#888888',fontSize:'0.75rem',marginTop:'12px'}}>Κάθε κελί δείχνει ποιοι έχουν κλείσει τη συγκεκριμένη ώρα.</p>
+          </div>
+        )}
+
+        {activeTab === 'cash' && (
+          <div style={{maxWidth:'520px'}}>
+            <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'24px'}}>
+              <div style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'8px'}}>
+                <Banknote size={20} color="#D4A843" />
+                <h2 style={{color:'#F5F5F5',fontWeight:'600',margin:0,fontSize:'1.1rem'}}>Ενεργοποίηση με μετρητά</h2>
               </div>
-            ))}
+              <p style={{color:'#888888',fontSize:'0.8rem',margin:'0 0 20px'}}>Ανοίγει ενεργή συνδρομή χωρίς κάρτα. Ο πελάτης πρέπει να έχει ήδη λογαριασμό (register).</p>
+
+              <label style={{color:'#888888',fontSize:'0.8rem',display:'block',marginBottom:'6px'}}>Πελάτης</label>
+              <select value={cashClient} onChange={e => setCashClient(e.target.value)} style={{width:'100%',background:'#141414',border:'1px solid #2A2A2A',borderRadius:'10px',padding:'12px',color:'#F5F5F5',fontSize:'0.9rem',marginBottom:'16px'}}>
+                <option value="">— Διάλεξε πελάτη —</option>
+                {members.slice().sort((a,b) => (a.full_name||'').localeCompare(b.full_name||'')).map(m => (
+                  <option key={m.id} value={m.id}>{m.full_name || m.email}</option>
+                ))}
+              </select>
+
+              <label style={{color:'#888888',fontSize:'0.8rem',display:'block',marginBottom:'6px'}}>Πακέτο</label>
+              <select value={cashPackage} onChange={e => setCashPackage(e.target.value)} style={{width:'100%',background:'#141414',border:'1px solid #2A2A2A',borderRadius:'10px',padding:'12px',color:'#F5F5F5',fontSize:'0.9rem',marginBottom:'20px'}}>
+                <option value="">— Διάλεξε πακέτο —</option>
+                {memberships.map(mp => (
+                  <option key={mp.id} value={mp.id}>{mp.name} ({(mp.price_cents/100).toFixed(0)}€)</option>
+                ))}
+              </select>
+
+              <button onClick={activateCash} disabled={cashBusy} style={{width:'100%',background:'#D4A843',color:'#0A0A0A',fontWeight:'700',padding:'14px',borderRadius:'10px',border:'none',cursor:cashBusy?'default':'pointer',fontSize:'0.95rem',opacity:cashBusy?0.6:1}}>
+                {cashBusy ? 'Ενεργοποίηση...' : 'Ενεργοποίηση (μετρητά)'}
+              </button>
+
+              {cashMsg && <p style={{color:cashMsg.startsWith('Ενεργοποιήθηκε')?'#22C55E':'#F59E0B',fontSize:'0.85rem',marginTop:'14px',marginBottom:0}}>{cashMsg}</p>}
+            </div>
           </div>
         )}
       </div>
