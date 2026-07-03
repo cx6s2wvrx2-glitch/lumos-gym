@@ -56,9 +56,9 @@ export default function AdminPage() {
     try {
       const { data: existing } = await supabase.from('member_memberships').select('id').eq('member_id', cashClient).eq('status', 'active').limit(1)
       if (existing && existing.length > 0) {
-        await supabase.from('member_memberships').update({ membership_id: cashPackage, status: 'active', started_at: now.toISOString(), next_billing_date: next.toISOString(), stripe_subscription_id: null, updated_at: now.toISOString() }).eq('id', existing[0].id)
+        await supabase.from('member_memberships').update({ membership_id: cashPackage, status: 'active', started_at: now.toISOString(), next_billing_date: null, stripe_subscription_id: null, updated_at: now.toISOString() }).eq('id', existing[0].id)
       } else {
-        await supabase.from('member_memberships').insert({ member_id: cashClient, membership_id: cashPackage, status: 'active', started_at: now.toISOString(), next_billing_date: next.toISOString(), created_at: now.toISOString(), updated_at: now.toISOString() })
+        await supabase.from('member_memberships').insert({ member_id: cashClient, membership_id: cashPackage, status: 'active', started_at: now.toISOString(), next_billing_date: null, created_at: now.toISOString(), updated_at: now.toISOString() })
       }
       setCashMsg('Ενεργοποιήθηκε. Ο πελάτης έχει τώρα πρόσβαση και μπορεί να κλείνει ώρες.')
       setCashClient(''); setCashPackage('')
