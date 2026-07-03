@@ -46,6 +46,25 @@ export default function DashboardPage() {
     router.push('/')
   }
 
+  // Hand off the current login to the separate LUMOS apps so no second sign-in is needed.
+  const openApp = (baseUrl) => {
+    const win = window.open('about:blank', '_blank')
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      let url = baseUrl
+      if (session?.access_token && session?.refresh_token) {
+        const hash = new URLSearchParams({
+          access_token: session.access_token,
+          refresh_token: session.refresh_token,
+          expires_in: String(session.expires_in ?? 3600),
+          token_type: 'bearer',
+          type: 'magiclink',
+        }).toString()
+        url = baseUrl + '/#' + hash
+      }
+      if (win) { win.location.href = url } else { window.location.href = url }
+    })
+  }
+
   if (loading) return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',alignItems:'center',justifyContent:'center'}}>
       <Loader2 size={40} color="#D4A843" className="animate-spin" />
@@ -137,10 +156,11 @@ export default function DashboardPage() {
         <div style={{background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px',marginBottom:'16px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
           <div>
             <p style={{color:'#D4A843',fontSize:'0.875rem',fontWeight:'600',margin:'0 0 4px'}}>Η Καρτέλα μου</p>
-            <p style={{color:'#888888',fontSize:'0.75rem',margin:0}}>Δες την πρόοδό σου, τις ασκήσεις και τα στατιστικά σου</p>
+            <p style={{color:'#888888',fontSize:'0.75rem',margin:0}}>Προπόνηση, διατροφή και οι μετρήσεις σου.</p>
           </div>
-          <a href="/progress" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 16px',borderRadius:'8px',textDecoration:'none',fontSize:'0.875rem',whiteSpace:'nowrap'}}>Προβολή →</a>
+          <button onClick={() => openApp('https://lumos-tracker.netlify.app')} style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 16px',borderRadius:'8px',border:'none',cursor:'pointer',fontSize:'0.875rem',whiteSpace:'nowrap'}}>Άνοιγμα →</button>
         </div>
+
                 <div style={{background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px'}}>
           <p style={{color:'#D4A843',fontSize:'0.75rem',fontWeight:'600',marginBottom:'4px'}}>Πολιτική Ακύρωσης</p>
           <p style={{color:'#888888',fontSize:'0.75rem',lineHeight:'1.5',margin:0}}>Τα μαθήματα δεν αναπληρώνονται εάν ακυρωθούν τελευταία στιγμή, εκτός λόγων υγείας.</p>
