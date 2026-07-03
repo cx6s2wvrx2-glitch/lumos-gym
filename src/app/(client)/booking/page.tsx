@@ -62,6 +62,7 @@ export default function BookingPage() {
       .limit(1)
       .single()
 
+    if (!mm) { router.push('/membership'); return }
     setMaxSlots(mm?.membership?.sessions_per_week || 3)
 
     const { data: slotsData } = await supabase
@@ -98,6 +99,7 @@ export default function BookingPage() {
     if (error) {
       if (error.code === '23505') setError('Έχεις ήδη κλείσει αυτή την ώρα.')
       else if ((error.message || '').includes('SLOT_FULL')) setError('Αυτή η ώρα είναι γεμάτη. Διάλεξε άλλη ώρα.')
+      else if ((error.message || '').includes('NO_MEMBERSHIP')) setError('Χρειάζεσαι ενεργή συνδρομή για να κλείσεις ώρα.')
       else setError('Κάτι πήγε στραβά.')
     } else {
       setSuccess('Η ώρα κλείστηκε! ✓')
