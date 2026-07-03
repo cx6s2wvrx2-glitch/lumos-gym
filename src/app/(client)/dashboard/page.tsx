@@ -100,7 +100,7 @@ export default function DashboardPage() {
                 <p style={{color:'#22C55E',fontSize:'0.875rem',margin:'0 0 4px'}}>✓ Ενεργή</p>
                 {membership.next_billing_date && (
                   <p style={{color:'#888888',fontSize:'0.75rem',margin:0}}>
-                    Επόμενη χρέωση: {new Date(membership.next_billing_date).toLocaleDateString('el-GR')}
+                    Ισχύει έως: {new Date(membership.next_billing_date).toLocaleDateString('el-GR')}
                   </p>
                 )}
               </>
