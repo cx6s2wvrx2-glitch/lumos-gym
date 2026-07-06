@@ -33,7 +33,7 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      <section style={{position:'relative',height:'100vh',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden'}}>
+      <section className="lm-hero" style={{position:'relative',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden'}}>
         <div style={{position:'absolute',inset:0,zIndex:0}}>
           <video autoPlay muted loop playsInline style={{width:'100%',height:'100%',objectFit:'cover',position:'absolute',top:0,left:0}}>
             <source src="/gym-bg.mp4" type="video/mp4" />
