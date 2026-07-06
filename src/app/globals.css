@@ -32,3 +32,9 @@
   .lm-nav { height:auto; flex-wrap:wrap; padding:10px 16px; gap:10px 14px; }
   .lm-navlinks { order:3; width:100%; justify-content:center; flex-wrap:wrap; gap:14px; font-size:0.8rem; }
 }
+
+/* Home hero clears the wrapped mobile nav */
+.lm-hero { height:100vh; }
+@media (max-width:820px){
+  .lm-hero { height:auto; padding-top:210px; padding-bottom:56px; }
+}
