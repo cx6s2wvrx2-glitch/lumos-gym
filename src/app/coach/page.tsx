@@ -23,13 +23,14 @@ export default function CoachPage() {
           </div>
           <div>
             <p style={{color:'#D4A843',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>Ο COACH ΣΟΥ</p>
-            <h1 style={{fontSize:'2.6rem',fontWeight:'900',marginBottom:'6px'}}>Νίκος</h1>
+            <h1 style={{fontSize:'2.6rem',fontWeight:'900',marginBottom:'6px'}}>Νίκος Γιαννόπουλος</h1>
             <p style={{color:'#888888',marginBottom:'22px'}}>Head Coach · LUMOS GYM</p>
-            <p style={{lineHeight:1.9,marginBottom:'18px'}}>Πτυχιούχος ΣΕΦΑΑ και πρώην κολυμβητής εθνικού επιπέδου. Δεν κάνω γενικές προπονήσεις για τους πολλούς — δουλεύω με μικρά groups ώστε ο καθένας να παίρνει προσοχή, σωστή τεχνική και πραγματική πρόοδο.</p>
-            <p style={{lineHeight:1.9,marginBottom:'26px',color:'#888888'}}>Η φιλοσοφία μου είναι απλή: εκτέλεση, συνέπεια, αποτελέσματα. Χωρίς μαγικά, χωρίς υποσχέσεις που δεν κρατάω. Δουλειά και σταθερότητα.</p>
+            <p style={{lineHeight:1.9,marginBottom:'18px'}}>Αθλητισμός από μικρή ηλικία, με σπουδές στο ΤΕΦΑΑ Κομοτηνής, προπονητής και ενεργός αθλητής κολύμβησης. Μια διαδρομή που έδειξε ξεκάθαρα ένα πράγμα: η πραγματική αλλαγή δεν έρχεται από κάτι μαγικό, αλλά από σωστή δουλειά και συνέπεια στον χρόνο.</p>
+            <p style={{lineHeight:1.9,marginBottom:'18px'}}>Στο LUMOS δεν υπάρχει γεμάτο γυμναστήριο όπου κάνουν όλοι το ίδιο. Οι προπονήσεις γίνονται σε μικρές ομάδες των 2-3 ατόμων, ώστε να υπάρχει προσοχή στον καθένα ξεχωριστά και πρόγραμμα προσαρμοσμένο σε αυτό που πραγματικά χρειάζεσαι.</p>
+            <p style={{lineHeight:1.9,marginBottom:'26px',color:'#888888'}}>Χωρίς υπερβολικές υποσχέσεις. Καθαρή μέθοδος, προσοχή στη λεπτομέρεια και στήριξη για να μείνεις συνεπής. Και τα αποτελέσματα μιλάνε από μόνα τους.</p>
             <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
-              <span style={{border:'1px solid #2A2A2A',borderRadius:'10px',padding:'10px 16px',fontSize:'0.9rem'}}>Πτυχίο ΣΕΦΑΑ</span>
-              <span style={{border:'1px solid #2A2A2A',borderRadius:'10px',padding:'10px 16px',fontSize:'0.9rem'}}>Κολυμβητής εθνικού επιπέδου</span>
+              <span style={{border:'1px solid #2A2A2A',borderRadius:'10px',padding:'10px 16px',fontSize:'0.9rem'}}>Πτυχίο ΤΕΦΑΑ Κομοτηνής</span>
+              <span style={{border:'1px solid #2A2A2A',borderRadius:'10px',padding:'10px 16px',fontSize:'0.9rem'}}>Προπονητής & αθλητής κολύμβησης</span>
               <span style={{border:'1px solid #2A2A2A',borderRadius:'10px',padding:'10px 16px',fontSize:'0.9rem'}}>Small group ειδίκευση</span>
             </div>
           </div>
