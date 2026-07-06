@@ -36,7 +36,6 @@ export default function ResultsPage() {
               <span style={{position:'absolute',top:'8px',left:'8px',background:'#D4A843',color:'#0A0A0A',fontSize:'0.7rem',fontWeight:700,padding:'3px 10px',borderRadius:'6px'}}>ΜΕΤΑ</span>
             </div>
           </div>
-          <p style={{color:'#D4A843',fontWeight:700,margin:'14px 0 0',textAlign:'center'}}>Στέλιος</p>
         </div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'20px',maxWidth:'760px',margin:'0 auto'}}>
           <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'12px'}}>
