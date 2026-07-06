@@ -16,9 +16,9 @@ export default function ContactPage() {
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',color:'#F5F5F5',fontFamily:'-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif'}}>
       <nav style={{position:'sticky',top:0,zIndex:50,background:'rgba(10,10,10,0.85)',backdropFilter:'blur(12px)',borderBottom:'1px solid #2A2A2A'}}>
-        <div style={{maxWidth:'1200px',margin:'0 auto',padding:'0 24px',height:'64px',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'16px'}}>
+        <div className="lm-nav">
           <Link href="/" style={{color:'#D4A843',fontWeight:'bold',fontSize:'1.15rem',letterSpacing:'0.1em',textDecoration:'none'}}>LUMOS GYM</Link>
-          <div style={{display:'flex',alignItems:'center',gap:'22px',flexWrap:'wrap'}}>
+          <div className="lm-navlinks">
             <NavLink href="/" label="Αρχική" />
             <NavLink href="/coach" label="Ο Coach" />
             <NavLink href="/results" label="Τα Αποτελέσματά μας" />
