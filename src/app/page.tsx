@@ -20,6 +20,12 @@ export default function LandingPage() {
             <Image src="/logo.png" alt="LUMOS GYM" width={40} height={40} style={{objectFit:'contain'}} />
             <span style={{color:'#D4A843',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em'}}>LUMOS GYM</span>
           </div>
+          <div style={{display:'flex',alignItems:'center',gap:'22px',flexWrap:'wrap'}}>
+            <Link href="/" style={{color:'#D4A843',textDecoration:'none',fontSize:'0.875rem',fontWeight:'600'}}>Αρχική</Link>
+            <Link href="/coach" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Ο Coach</Link>
+            <Link href="/results" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Τα Αποτελέσματά μας</Link>
+            <Link href="/contact" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Επικοινωνία</Link>
+          </div>
           <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
             <Link href="/login" style={{color:'#888888',textDecoration:'none',padding:'8px 16px',borderRadius:'8px',fontSize:'0.875rem'}}>Σύνδεση</Link>
             <Link href="/register" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 20px',borderRadius:'12px',textDecoration:'none',fontSize:'0.875rem'}}>Ξεκίνα τώρα</Link>
@@ -91,7 +97,7 @@ export default function LandingPage() {
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'24px'}}>
             {[
               {step:'01',icon:<Users size={28} />,title:'Εγγραφή & Πακέτο',desc:'Δήλωσε τα στοιχεία σου και διάλεξε το membership που σου ταιριάζει.'},
-              {step:'02',icon:<Shield size={28} />,title:'Πληρωμή Online',desc:'Ασφαλής πληρωμή μέσω Stripe. Μηνιαία συνδρομή.'},
+              {step:'02',icon:<Shield size={28} />,title:'Πληρωμή Online',desc:'Ασφαλής πληρωμή μέσω Stripe. Εφάπαξ κάθε μήνα, χωρίς αυτόματη χρέωση.'},
               {step:'03',icon:<Clock size={28} />,title:'Κλείσε τις Ώρες σου',desc:'Διάλεξε τις ώρες σου για όλο τον μήνα. Πρωινές και απογευματινές.'},
             ].map(item => (
               <div key={item.step} className='reveal-scale' style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',position:'relative',overflow:'hidden'}}>
