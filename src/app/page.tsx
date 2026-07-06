@@ -15,12 +15,12 @@ export default function LandingPage() {
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A'}}>
       <nav style={{position:'fixed',top:0,left:0,right:0,zIndex:50,background:'rgba(10,10,10,0.8)',backdropFilter:'blur(12px)',borderBottom:'1px solid #2A2A2A'}}>
-        <div style={{maxWidth:'1200px',margin:'0 auto',padding:'0 24px',height:'64px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+        <div className="lm-nav">
           <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
             <Image src="/logo.png" alt="LUMOS GYM" width={40} height={40} style={{objectFit:'contain'}} />
             <span style={{color:'#D4A843',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em'}}>LUMOS GYM</span>
           </div>
-          <div style={{display:'flex',alignItems:'center',gap:'22px',flexWrap:'wrap'}}>
+          <div className="lm-navlinks">
             <Link href="/" style={{color:'#D4A843',textDecoration:'none',fontSize:'0.875rem',fontWeight:'600'}}>Αρχική</Link>
             <Link href="/coach" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Ο Coach</Link>
             <Link href="/results" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Τα Αποτελέσματά μας</Link>
@@ -74,7 +74,7 @@ export default function LandingPage() {
       </section>
 
       <section style={{padding:'80px 24px',background:'#0A0A0A',borderTop:'1px solid #1A1A1A'}}>
-        <div style={{maxWidth:'1000px',margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'32px'}}>
+        <div style={{maxWidth:'1000px',margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:'32px'}}>
           {[
             {value:'2–3',label:'Άτομα ανά group'},
             {value:'5',label:'Ημέρες την εβδομάδα'},
