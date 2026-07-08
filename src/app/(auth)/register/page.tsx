@@ -20,6 +20,7 @@ function RegisterForm() {
   const [step, setStep] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [cashDone, setCashDone] = useState(false)
   const [form, setForm] = useState({
     full_name: '', email: '', phone: '', password: '',
     training_goal: '', health_notes: '',
@@ -49,7 +50,7 @@ function RegisterForm() {
     setStep(s => s + 1)
   }
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (method: 'card' | 'cash') => {
     setLoading(true)
     setError('')
     const { data: authData, error: authError } = await supabase.auth.signUp({
@@ -71,6 +72,11 @@ function RegisterForm() {
       router.push('/dashboard?premium=requested')
       return
     }
+    if (method === 'cash') {
+      setCashDone(true)
+      setLoading(false)
+      return
+    }
     const res = await fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -83,6 +89,26 @@ function RegisterForm() {
   }
 
   const selectedPlan = PLANS.find(p => p.slug === form.selected_plan)
+
+  if (cashDone) {
+    return (
+      <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',flexDirection:'column'}}>
+        <div style={{padding:'24px'}}>
+          <Link href="/" style={{color:'#D4A843',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em',textDecoration:'none'}}>LUMOS GYM</Link>
+        </div>
+        <div style={{flex:1,display:'flex',alignItems:'center',justifyContent:'center',padding:'32px 16px'}}>
+          <div style={{width:'100%',maxWidth:'480px',textAlign:'center'}}>
+            <div className="lumos-card">
+              <div style={{width:'56px',height:'56px',borderRadius:'50%',background:'rgba(212,168,67,0.15)',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 16px'}}><Check size={28} color="#D4A843" /></div>
+              <h2 style={{fontSize:'1.5rem',fontWeight:'bold',color:'#F5F5F5',margin:'0 0 8px'}}>Ο λογαριασμός σου δημιουργήθηκε!</h2>
+              <p style={{color:'#888888',lineHeight:'1.6',margin:'0 0 20px'}}>Για να ενεργοποιηθεί η συνδρομή σου, πλήρωσε τον προπονητή σου στον χώρο. Μόλις γίνει αυτό, μπορείς να συνδεθείς και να κλείσεις τις ώρες σου.</p>
+              <Link href="/login" className="btn-primary" style={{display:'inline-flex',padding:'12px 28px',textDecoration:'none'}}>Σύνδεση<ArrowRight size={16} /></Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',flexDirection:'column'}}>
@@ -214,22 +240,35 @@ function RegisterForm() {
               </div>
             )}
 
-            <div style={{display:'flex',gap:'12px',marginTop:'24px'}}>
-              {step > 0 && (
-                <button type="button" onClick={() => setStep(s => s - 1)} disabled={loading} className="btn-secondary" style={{flex:1}}>
-                  <ArrowLeft size={16} />Πίσω
-                </button>
-              )}
-              {step < STEPS.length - 1 ? (
+            {step < STEPS.length - 1 ? (
+              <div style={{display:'flex',gap:'12px',marginTop:'24px'}}>
+                {step > 0 && (
+                  <button type="button" onClick={() => setStep(s => s - 1)} disabled={loading} className="btn-secondary" style={{flex:1}}>
+                    <ArrowLeft size={16} />Πίσω
+                  </button>
+                )}
                 <button type="button" onClick={handleNext} className="btn-primary" style={{flex:1}}>
                   Επόμενο<ArrowRight size={16} />
                 </button>
-              ) : (
-                <button type="button" onClick={handleSubmit} disabled={loading} className="btn-primary" style={{flex:1}}>
-                  {loading ? <Loader2 size={20} className="animate-spin" /> : <>{form.selected_plan === 'lumos-premium' ? 'Υποβολή' : 'Συνέχεια στην Πληρωμή'}<ArrowRight size={16} /></>}
+              </div>
+            ) : form.selected_plan === 'lumos-premium' ? (
+              <div style={{display:'flex',gap:'12px',marginTop:'24px'}}>
+                <button type="button" onClick={() => setStep(s => s - 1)} disabled={loading} className="btn-secondary" style={{flex:1}}><ArrowLeft size={16} />Πίσω</button>
+                <button type="button" onClick={() => handleSubmit('card')} disabled={loading} className="btn-primary" style={{flex:1}}>{loading ? <Loader2 size={20} className="animate-spin" /> : <>Υποβολή<ArrowRight size={16} /></>}</button>
+              </div>
+            ) : (
+              <div style={{display:'flex',flexDirection:'column',gap:'10px',marginTop:'24px'}}>
+                <button type="button" onClick={() => handleSubmit('card')} disabled={loading} className="btn-primary" style={{width:'100%'}}>
+                  {loading ? <Loader2 size={20} className="animate-spin" /> : <>Πληρωμή με κάρτα<ArrowRight size={16} /></>}
                 </button>
-              )}
-            </div>
+                <button type="button" onClick={() => handleSubmit('cash')} disabled={loading} className="btn-secondary" style={{width:'100%'}}>
+                  Θα πληρώσω με μετρητά
+                </button>
+                <button type="button" onClick={() => setStep(s => s - 1)} disabled={loading} className="btn-secondary" style={{width:'100%',opacity:0.7,border:'none'}}>
+                  <ArrowLeft size={16} />Πίσω
+                </button>
+              </div>
+            )}
           </div>
 
           <p style={{textAlign:'center',color:'#888888',fontSize:'0.875rem',marginTop:'24px'}}>
