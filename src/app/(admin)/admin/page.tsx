@@ -47,6 +47,13 @@ export default function AdminPage() {
 
   const handleLogout = async () => { await supabase.auth.signOut(); router.push('/') }
 
+  const handleDeleteMember = async (id: string, name: string) => {
+    if (!confirm('Σίγουρα θέλεις να διαγράψεις τον/την ' + (name || 'πελάτη') + ';\n\nΘα σβηστούν ΟΡΙΣΤΙΚΑ όλα τα δεδομένα του (κρατήσεις, συνδρομές, μετρήσεις). Δεν αναιρείται.')) return
+    const { error } = await supabase.from('profiles').delete().eq('id', id)
+    if (error) { alert('Σφάλμα διαγραφής: ' + error.message); return }
+    setMembers(prev => prev.filter((m: any) => m.id !== id))
+  }
+
   const activateCash = async () => {
     setCashMsg('')
     if (!cashClient || !cashPackage) { setCashMsg('Διάλεξε πελάτη και πακέτο.'); return }
@@ -159,6 +166,9 @@ export default function AdminPage() {
                           Χωρίς συνδρομή
                         </span>
                       )}
+                      <div style={{marginTop:'10px'}}>
+                        <button onClick={() => handleDeleteMember(member.id, member.full_name)} style={{background:'transparent',border:'1px solid rgba(239,68,68,0.35)',color:'#EF4444',padding:'4px 12px',borderRadius:'8px',fontSize:'0.75rem',cursor:'pointer',fontWeight:'600'}}>Διαγραφή</button>
+                      </div>
                     </div>
                   </div>
                   {activeBookings.length > 0 && (
