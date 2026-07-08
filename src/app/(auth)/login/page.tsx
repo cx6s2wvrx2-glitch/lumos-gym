@@ -51,6 +51,9 @@ export default function LoginPage() {
                   </button>
                 </div>
               </div>
+              <div className="text-right -mt-2">
+                <Link href="/forgot-password" className="text-[#888888] hover:text-[#D4A843] text-sm">Ξέχασες τον κωδικό;</Link>
+              </div>
               {error && <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3"><p className="text-red-400 text-sm">{error}</p></div>}
               <button type="submit" disabled={loading} className="btn-primary w-full py-3.5">
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><span>Σύνδεση</span><ArrowRight className="w-5 h-5" /></>}
