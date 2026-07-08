@@ -71,7 +71,15 @@ function RegisterForm() {
       router.push('/dashboard?premium=requested')
       return
     }
-    router.push('/membership?plan=' + form.selected_plan)
+    const res = await fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ membership_slug: form.selected_plan, member_id: authData.user.id }),
+    })
+    const data = await res.json()
+    if (data.url) { window.location.href = data.url; return }
+    setError('Κάτι πήγε στραβά με την πληρωμή. Δοκίμασε ξανά.')
+    setLoading(false)
   }
 
   const selectedPlan = PLANS.find(p => p.slug === form.selected_plan)
