@@ -25,7 +25,7 @@ function isHoliday(date: Date) {
 }
 
 function isWeekend(date: Date) {
-  return date.getDay() === 0 || date.getDay() === 6
+  return date.getDay() === 0
 }
 
 function isAvailable(date: Date) {
