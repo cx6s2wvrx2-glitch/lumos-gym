@@ -152,22 +152,12 @@ export default function AdminPage() {
           <div style={{display:'flex',flexDirection:'column',gap:'8px'}}>
             {members.map(member => {
               const activeMM = member.member_memberships?.find(mm => mm.status === 'active')
-              const activeBookings = member.bookings?.filter(b => b.status === 'active') || []
               return (
                 <div key={member.id} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'10px',padding:'10px 14px',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px',flexWrap:'wrap'}}>
                   <div style={{display:'flex',alignItems:'center',gap:'12px',flexWrap:'wrap',flex:'1',minWidth:'240px'}}>
                     <span style={{color:'#F5F5F5',fontWeight:'600',fontSize:'0.95rem'}}>{member.full_name}</span>
                     <span style={{color:'#666',fontSize:'0.8rem'}}>{member.email}</span>
                     <span style={{color:'#666',fontSize:'0.8rem'}}>{member.phone}</span>
-                    {activeBookings.length > 0 && (
-                      <span style={{display:'flex',gap:'4px',flexWrap:'wrap'}}>
-                        {activeBookings.sort((a,b) => a.slot?.day_of_week - b.slot?.day_of_week).map(b => (
-                          <span key={b.id} style={{background:'rgba(212,168,67,0.1)',color:'#D4A843',border:'1px solid rgba(212,168,67,0.2)',padding:'2px 8px',borderRadius:'6px',fontSize:'0.72rem'}}>
-                            {DAY_NAMES[b.slot?.day_of_week]} {b.slot?.time_start?.substring(0,5)}
-                          </span>
-                        ))}
-                      </span>
-                    )}
                   </div>
                   <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
                     {activeMM ? (
