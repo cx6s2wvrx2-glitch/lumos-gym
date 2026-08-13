@@ -158,7 +158,7 @@ export default function DashboardPage() {
             <p style={{color:'#D4A843',fontSize:'0.875rem',fontWeight:'600',margin:'0 0 4px'}}>Η Καρτέλα μου</p>
             <p style={{color:'#888888',fontSize:'0.75rem',margin:0}}>Προπόνηση, διατροφή και οι μετρήσεις σου.</p>
           </div>
-          <button onClick={() => openApp('https://lumos-tracker.netlify.app')} style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 16px',borderRadius:'8px',border:'none',cursor:'pointer',fontSize:'0.875rem',whiteSpace:'nowrap'}}>Άνοιγμα →</button>
+          <button onClick={() => openApp('https://thrv.netlify.app')} style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 16px',borderRadius:'8px',border:'none',cursor:'pointer',fontSize:'0.875rem',whiteSpace:'nowrap'}}>Άνοιγμα →</button>
         </div>
 
                 <div style={{background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px'}}>
