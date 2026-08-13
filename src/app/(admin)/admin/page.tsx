@@ -2,9 +2,9 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { Users, Calendar, CreditCard, LogOut, Loader2, Banknote } from 'lucide-react'
+import { Users, Calendar, CreditCard, LogOut, Loader2, Banknote, ChevronLeft, ChevronRight } from 'lucide-react'
 
-const DAY_NAMES = { 1:'Δευτέρα', 2:'Τρίτη', 3:'Τετάρτη', 4:'Πέμπτη', 5:'Παρασκευή' }
+const DAY_NAMES = { 1:'Δευτέρα', 2:'Τρίτη', 3:'Τετάρτη', 4:'Πέμπτη', 5:'Παρασκευή', 6:'Σάββατο' }
 
 export default function AdminPage() {
   const router = useRouter()
@@ -15,6 +15,7 @@ export default function AdminPage() {
   const [slots, setSlots] = useState([])
   const [memberships, setMemberships] = useState([])
   const [activeTab, setActiveTab] = useState('overview')
+  const [weekOffset, setWeekOffset] = useState(0)
   const [cashClient, setCashClient] = useState('')
   const [cashPackage, setCashPackage] = useState('')
   const [cashMsg, setCashMsg] = useState('')
@@ -82,12 +83,6 @@ export default function AdminPage() {
     </div>
   )
 
-  const slotsByDay = slots.reduce((acc, slot) => {
-    if (!acc[slot.day_of_week]) acc[slot.day_of_week] = []
-    acc[slot.day_of_week].push(slot)
-    return acc
-  }, {})
-
   // Map each weekly slot -> unique member names with an ACTIVE booking on it
   const namesBySlot = {}
   members.forEach((m) => {
@@ -100,12 +95,22 @@ export default function AdminPage() {
   })
 
   const times = [...new Set(slots.map(s => s.time_start))].sort()
-  const dayCols = [1,2,3,4,5]
+  const dayCols = [1,2,3,4,5,6]
   const slotAt = (d, t) => slots.find(s => s.day_of_week === d && s.time_start === t)
+
+  // week label for the schedule pager
+  const weekStart = (() => {
+    const now = new Date()
+    const monday = new Date(now); monday.setDate(now.getDate() - ((now.getDay()+6)%7) + weekOffset*7)
+    return monday
+  })()
+  const weekEnd = (() => { const e = new Date(weekStart); e.setDate(weekStart.getDate()+5); return e })()
+  const fmt = (d) => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`
+  const weekLabel = `Εβδομάδα ${weekOffset===0?'τρέχουσα':weekOffset>0?'+'+weekOffset:weekOffset} · ${fmt(weekStart)}–${fmt(weekEnd)}`
 
   const thStyle = { padding:'10px 8px', background:'#141414', color:'#D4A843', fontSize:'0.8rem', fontWeight:'700', border:'1px solid #2A2A2A', textTransform:'uppercase', letterSpacing:'0.03em' }
   const timeCellStyle = { padding:'10px 8px', background:'#141414', color:'#F5F5F5', fontSize:'0.95rem', fontWeight:'700', border:'1px solid #2A2A2A', textAlign:'center', whiteSpace:'nowrap' }
-  const gridCellStyle = { padding:'6px', border:'1px solid #2A2A2A', verticalAlign:'top', minWidth:'130px' }
+  const gridCellStyle = { padding:'6px', border:'1px solid #2A2A2A', verticalAlign:'top', minWidth:'120px' }
   const nameChipStyle = { background:'rgba(212,168,67,0.12)', color:'#F5F5F5', fontSize:'0.78rem', borderRadius:'6px', padding:'4px 8px', marginBottom:'4px', lineHeight:'1.2' }
 
   return (
@@ -144,42 +149,34 @@ export default function AdminPage() {
         )}
 
         {activeTab === 'members' && (
-          <div style={{display:'flex',flexDirection:'column',gap:'12px'}}>
+          <div style={{display:'flex',flexDirection:'column',gap:'8px'}}>
             {members.map(member => {
               const activeMM = member.member_memberships?.find(mm => mm.status === 'active')
               const activeBookings = member.bookings?.filter(b => b.status === 'active') || []
               return (
-                <div key={member.id} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'20px'}}>
-                  <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'12px'}}>
-                    <div>
-                      <p style={{color:'#F5F5F5',fontWeight:'600',fontSize:'1rem',margin:'0 0 4px'}}>{member.full_name}</p>
-                      <p style={{color:'#888888',fontSize:'0.875rem',margin:'0 0 2px'}}>{member.email}</p>
-                      <p style={{color:'#888888',fontSize:'0.875rem',margin:0}}>{member.phone}</p>
-                    </div>
-                    <div style={{textAlign:'right'}}>
-                      {activeMM ? (
-                        <span style={{background:'rgba(34,197,94,0.1)',color:'#22C55E',border:'1px solid rgba(34,197,94,0.2)',padding:'4px 12px',borderRadius:'999px',fontSize:'0.75rem',fontWeight:'600'}}>
-                          {activeMM.membership?.name}
-                        </span>
-                      ) : (
-                        <span style={{background:'rgba(239,68,68,0.1)',color:'#EF4444',border:'1px solid rgba(239,68,68,0.2)',padding:'4px 12px',borderRadius:'999px',fontSize:'0.75rem',fontWeight:'600'}}>
-                          Χωρίς συνδρομή
-                        </span>
-                      )}
-                      <div style={{marginTop:'10px'}}>
-                        <button onClick={() => handleDeleteMember(member.id, member.full_name)} style={{background:'transparent',border:'1px solid rgba(239,68,68,0.35)',color:'#EF4444',padding:'4px 12px',borderRadius:'8px',fontSize:'0.75rem',cursor:'pointer',fontWeight:'600'}}>Διαγραφή</button>
-                      </div>
-                    </div>
+                <div key={member.id} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'10px',padding:'10px 14px',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px',flexWrap:'wrap'}}>
+                  <div style={{display:'flex',alignItems:'center',gap:'12px',flexWrap:'wrap',flex:'1',minWidth:'240px'}}>
+                    <span style={{color:'#F5F5F5',fontWeight:'600',fontSize:'0.95rem'}}>{member.full_name}</span>
+                    <span style={{color:'#666',fontSize:'0.8rem'}}>{member.email}</span>
+                    <span style={{color:'#666',fontSize:'0.8rem'}}>{member.phone}</span>
+                    {activeBookings.length > 0 && (
+                      <span style={{display:'flex',gap:'4px',flexWrap:'wrap'}}>
+                        {activeBookings.sort((a,b) => a.slot?.day_of_week - b.slot?.day_of_week).map(b => (
+                          <span key={b.id} style={{background:'rgba(212,168,67,0.1)',color:'#D4A843',border:'1px solid rgba(212,168,67,0.2)',padding:'2px 8px',borderRadius:'6px',fontSize:'0.72rem'}}>
+                            {DAY_NAMES[b.slot?.day_of_week]} {b.slot?.time_start?.substring(0,5)}
+                          </span>
+                        ))}
+                      </span>
+                    )}
                   </div>
-                  {activeBookings.length > 0 && (
-                    <div style={{display:'flex',gap:'8px',flexWrap:'wrap'}}>
-                      {activeBookings.sort((a,b) => a.slot?.day_of_week - b.slot?.day_of_week).map(b => (
-                        <span key={b.id} style={{background:'rgba(212,168,67,0.1)',color:'#D4A843',border:'1px solid rgba(212,168,67,0.2)',padding:'4px 10px',borderRadius:'8px',fontSize:'0.75rem'}}>
-                          {DAY_NAMES[b.slot?.day_of_week]} {b.slot?.time_start?.substring(0,5)}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
+                    {activeMM ? (
+                      <span style={{background:'rgba(34,197,94,0.1)',color:'#22C55E',border:'1px solid rgba(34,197,94,0.2)',padding:'3px 10px',borderRadius:'999px',fontSize:'0.72rem',fontWeight:'600',whiteSpace:'nowrap'}}>{activeMM.membership?.name}</span>
+                    ) : (
+                      <span style={{background:'rgba(239,68,68,0.1)',color:'#EF4444',border:'1px solid rgba(239,68,68,0.2)',padding:'3px 10px',borderRadius:'999px',fontSize:'0.72rem',fontWeight:'600',whiteSpace:'nowrap'}}>Χωρίς συνδρομή</span>
+                    )}
+                    <button onClick={() => handleDeleteMember(member.id, member.full_name)} style={{background:'transparent',border:'1px solid rgba(239,68,68,0.35)',color:'#EF4444',padding:'3px 10px',borderRadius:'8px',fontSize:'0.72rem',cursor:'pointer',fontWeight:'600',whiteSpace:'nowrap'}}>Διαγραφή</button>
+                  </div>
                 </div>
               )
             })}
@@ -187,34 +184,44 @@ export default function AdminPage() {
         )}
 
         {activeTab === 'schedule' && (
-          <div style={{overflowX:'auto'}}>
-            <table style={{width:'100%',borderCollapse:'collapse',minWidth:'820px'}}>
-              <thead>
-                <tr>
-                  <th style={thStyle}>ΩΡΑ</th>
-                  {dayCols.map(d => <th key={d} style={thStyle}>{DAY_NAMES[d]}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {times.map(t => (
-                  <tr key={t}>
-                    <td style={timeCellStyle}>{t?.substring(0,5)}</td>
-                    {dayCols.map(d => {
-                      const slot = slotAt(d, t)
-                      const people = slot ? [...(namesBySlot[slot.id] || [])] : []
-                      return (
-                        <td key={d} style={gridCellStyle}>
-                          {people.length > 0
-                            ? people.map(n => <div key={n} style={nameChipStyle}>{n}</div>)
-                            : <span style={{color:'#333',fontSize:'0.8rem'}}>—</span>}
-                        </td>
-                      )
-                    })}
+          <div>
+            <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'16px',gap:'12px',flexWrap:'wrap'}}>
+              <span style={{color:'#F5F5F5',fontWeight:'700',fontSize:'1rem'}}>{weekLabel}</span>
+              <div style={{display:'flex',gap:'8px',alignItems:'center'}}>
+                <button onClick={() => setWeekOffset(w => w-1)} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',color:'#D4A843',borderRadius:'8px',padding:'6px 10px',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'0.8rem'}}><ChevronLeft size={16}/>Προηγ.</button>
+                <button onClick={() => setWeekOffset(0)} style={{background:weekOffset===0?'#D4A843':'#1C1C1C',border:'1px solid #2A2A2A',color:weekOffset===0?'#0A0A0A':'#888',borderRadius:'8px',padding:'6px 12px',cursor:'pointer',fontSize:'0.8rem',fontWeight:'600'}}>Τρέχουσα</button>
+                <button onClick={() => setWeekOffset(w => w+1)} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',color:'#D4A843',borderRadius:'8px',padding:'6px 10px',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'0.8rem'}}>Επόμ.<ChevronRight size={16}/></button>
+              </div>
+            </div>
+            <div style={{overflowX:'auto'}}>
+              <table style={{width:'100%',borderCollapse:'collapse',minWidth:'900px'}}>
+                <thead>
+                  <tr>
+                    <th style={thStyle}>ΩΡΑ</th>
+                    {dayCols.map(d => <th key={d} style={thStyle}>{DAY_NAMES[d]}</th>)}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            <p style={{color:'#888888',fontSize:'0.75rem',marginTop:'12px'}}>Κάθε κελί δείχνει ποιοι έχουν κλείσει τη συγκεκριμένη ώρα.</p>
+                </thead>
+                <tbody>
+                  {times.map(t => (
+                    <tr key={t}>
+                      <td style={timeCellStyle}>{t?.substring(0,5)}</td>
+                      {dayCols.map(d => {
+                        const slot = slotAt(d, t)
+                        const people = slot ? [...(namesBySlot[slot.id] || [])] : []
+                        return (
+                          <td key={d} style={gridCellStyle}>
+                            {people.length > 0
+                              ? people.map(n => <div key={n} style={nameChipStyle}>{n}</div>)
+                              : <span style={{color:'#333',fontSize:'0.8rem'}}>—</span>}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={{color:'#888888',fontSize:'0.75rem',marginTop:'12px'}}>Κάθε κελί δείχνει ποιοι έχουν κλείσει τη συγκεκριμένη ώρα. Χρησιμοποίησε τα βελάκια για να δεις κάθε εβδομάδα του μήνα.</p>
           </div>
         )}
 
