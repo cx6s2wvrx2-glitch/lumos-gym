@@ -36,10 +36,10 @@ export default function ContactPage() {
         <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',textAlign:'center',marginBottom:'44px'}}>
           <p style={{lineHeight:2.4,fontSize:'1.05rem',margin:'0 0 18px'}}>
             📍 <b>Ηλιούπολη, Αθήνα</b><br />
-            🕗 Δευτέρα–Παρασκευή · πρωί &amp; απόγευμα<br />
-            📷 <span style={{color:'#D4A843'}}>@lumos_gym</span>
+            🕗 Δευτέρα–Σάββατο · πρωί &amp; απόγευμα<br />
+            📷 <span style={{color:'#D4A843'}}>@n_gianno_</span>
           </p>
-          <a href="https://instagram.com/lumos_gym" target="_blank" rel="noopener noreferrer" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'700',padding:'14px 28px',borderRadius:'12px',textDecoration:'none',display:'inline-block'}}>Στείλε μήνυμα στο Instagram</a>
+          <a href="https://instagram.com/n_gianno_" target="_blank" rel="noopener noreferrer" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'700',padding:'14px 28px',borderRadius:'12px',textDecoration:'none',display:'inline-block'}}>Στείλε μήνυμα στο Instagram</a>
         </div>
 
         <div style={{textAlign:'center',marginBottom:'28px'}}>
@@ -56,7 +56,7 @@ export default function ContactPage() {
       <footer style={{borderTop:'1px solid #2A2A2A',padding:'28px 24px'}}>
         <div style={{maxWidth:'1200px',margin:'0 auto',display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:'12px',alignItems:'center'}}>
           <span style={{color:'#D4A843',fontWeight:'bold',letterSpacing:'0.12em'}}>LUMOS GYM</span>
-          <span style={{color:'#888888',fontSize:'0.85rem'}}>© 2026 LUMOS GYM · @lumos_gym · Ηλιούπολη, Αθήνα</span>
+          <span style={{color:'#888888',fontSize:'0.85rem'}}>© 2026 LUMOS GYM · @n_gianno_ · Ηλιούπολη, Αθήνα</span>
         </div>
       </footer>
     </div>
