@@ -7,8 +7,8 @@ import { ArrowRight, ArrowLeft, Check, Loader2, Star, AlertCircle } from 'lucide
 
 const STEPS = ['Στοιχεία', 'Προφίλ', 'Πακέτο', 'Επιβεβαίωση']
 const PLANS = [
-  { slug: 'lumos-2x', name: 'LUMOS 2x', price: '75', period: '/μήνα', features: ['2 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching'], featured: false },
-  { slug: 'lumos-3x', name: 'LUMOS 3x', price: '110', period: '/μήνα', features: ['3 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching', 'Ταχύτερα αποτελέσματα'], featured: true },
+  { slug: 'lumos-2x', name: 'LUMOS 2x', price: '85', period: '/μήνα', features: ['2 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching'], featured: false },
+  { slug: 'lumos-3x', name: 'LUMOS 3x', price: '120', period: '/μήνα', features: ['3 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching', 'Ταχύτερα αποτελέσματα'], featured: true },
   { slug: 'lumos-premium', name: 'LUMOS Premium', price: 'Custom', period: '', features: ['Εξατομικευμένο πρόγραμμα', 'Ευέλικτες ώρες', 'Προτεραιότητα κράτησης'], featured: false },
 ]
 const GOALS = ['Απώλεια βάρους', 'Μυϊκή ανάπτυξη', 'Δύναμη & αντοχή', 'Βελτίωση φυσικής κατάστασης', 'Αποκατάσταση τραυματισμού', 'Γενική υγεία & ευεξία']
@@ -117,7 +117,6 @@ function RegisterForm() {
       </div>
       <div style={{flex:1,display:'flex',alignItems:'flex-start',justifyContent:'center',padding:'32px 16px'}}>
         <div style={{width:'100%',maxWidth:'520px'}}>
-
           <div style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'32px'}}>
             {STEPS.map((label, i) => (
               <div key={label} style={{display:'flex',alignItems:'center',gap:'8px'}}>
