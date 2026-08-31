@@ -3,6 +3,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
 import { createAdminClient } from '@/lib/supabase/admin'
 
+const PRICE_OVERRIDES: Record<string, number> = {
+  'lumos-2x': 8500,
+  'lumos-3x': 12000,
+}
+
 export async function POST(request: NextRequest) {
   try {
     const { membership_slug, member_id } = await request.json()
@@ -28,6 +33,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Profile not found' }, { status: 200 })
     }
 
+    const amountCents = PRICE_OVERRIDES[membership_slug] ?? membership.price_cents
     let customerId = profile.stripe_customer_id
 
     if (!customerId) {
@@ -47,7 +53,7 @@ export async function POST(request: NextRequest) {
         price_data: {
           currency: 'eur',
           product_data: { name: membership.name },
-          unit_amount: membership.price_cents,
+          unit_amount: amountCents,
         },
         quantity: 1,
       }],
@@ -60,7 +66,7 @@ export async function POST(request: NextRequest) {
     await supabase.from('payments').insert({
       member_id,
       membership_id: membership.id,
-      amount_cents: membership.price_cents,
+      amount_cents: amountCents,
       status: 'pending',
       stripe_session_id: session.id,
     })
