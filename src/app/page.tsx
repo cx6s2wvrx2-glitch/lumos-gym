@@ -137,7 +137,7 @@ export default function LandingPage() {
             <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',display:'flex',flexDirection:'column'}}>
               <p style={{color:'#D4A843',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>LUMOS 2x</p>
               <div style={{marginBottom:'24px'}}>
-                <span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€75</span>
+                <span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€85</span>
                 <span style={{color:'#888888'}}>/μήνα</span>
               </div>
               <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
@@ -155,7 +155,7 @@ export default function LandingPage() {
               <div style={{position:'absolute',top:'16px',right:'16px',background:'#D4A843',color:'#0A0A0A',fontSize:'0.75rem',fontWeight:'700',padding:'4px 12px',borderRadius:'999px'}}>ΔΗΜΟΦΙΛΕΣ</div>
               <p style={{color:'#D4A843',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>LUMOS 3x</p>
               <div style={{marginBottom:'24px'}}>
-                <span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€110</span>
+                <span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€120</span>
                 <span style={{color:'#888888'}}>/μήνα</span>
               </div>
               <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
