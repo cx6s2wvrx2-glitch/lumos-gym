@@ -6,8 +6,8 @@ import { ArrowRight, Loader2, Star } from 'lucide-react'
 
 const PLANS = [
   { slug: 'lumos-1x', name: 'LUMOS 1x', price: '50', period: '/μήνα', features: ['1 session / εβδομάδα', 'Small group (max 3)', 'Personal coaching'], featured: false },
-  { slug: 'lumos-2x', name: 'LUMOS 2x', price: '75', period: '/μήνα', features: ['2 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching'], featured: false },
-  { slug: 'lumos-3x', name: 'LUMOS 3x', price: '110', period: '/μήνα', features: ['3 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching', 'Ταχύτερα αποτελέσματα'], featured: true },
+  { slug: 'lumos-2x', name: 'LUMOS 2x', price: '85', period: '/μήνα', features: ['2 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching'], featured: false },
+  { slug: 'lumos-3x', name: 'LUMOS 3x', price: '120', period: '/μήνα', features: ['3 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching', 'Ταχύτερα αποτελέσματα'], featured: true },
 ]
 
 function MembershipForm() {
