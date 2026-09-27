@@ -5,40 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Check, ChevronDown, Instagram, Mail, MapPin, Play, Sparkles } from 'lucide-react'
 
-function WebGLScene() {
-  const ref = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
-    const canvas = ref.current
-    if (!canvas) return
-    const gl = canvas.getContext('webgl', { alpha: true, antialias: true })
-    if (!gl) return
-    const vertex = `
-      attribute vec2 a; uniform float t;
-      void main(){
-        float z = sin(a.x*7.0+t)*0.08 + cos(a.y*6.0-t)*0.06;
-        gl_Position=vec4(a.x,a.y+z,0.0,1.0); gl_PointSize=2.0;
-      }`
-    const fragment = `
-      precision mediump float; uniform float t;
-      void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(0.83,0.66,0.26,0.55*(1.0-d*2.0)); }`
-    const compile=(type:number,src:string)=>{const s=gl.createShader(type)!;gl.shaderSource(s,src);gl.compileShader(s);return s}
-    const p=gl.createProgram()!; gl.attachShader(p,compile(gl.VERTEX_SHADER,vertex)); gl.attachShader(p,compile(gl.FRAGMENT_SHADER,fragment)); gl.linkProgram(p); gl.useProgram(p)
-    const pts=new Float32Array(700)
-    for(let i=0;i<pts.length;i++) pts[i]=(Math.random()-.5)*2
-    const b=gl.createBuffer()!; gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,pts,gl.STATIC_DRAW)
-    const loc=gl.getAttribLocation(p,'a'), tloc=gl.getUniformLocation(p,'t')
-    let raf=0
-    const resize=()=>{const d=Math.min(devicePixelRatio,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;canvas.style.width='100%';canvas.style.height='100%';gl.viewport(0,0,canvas.width,canvas.height)}
-    resize(); addEventListener('resize',resize)
-    const loop=(ms:number)=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(tloc,ms*.00035);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,pts.length/2);raf=requestAnimationFrame(loop)}
-    raf=requestAnimationFrame(loop)
-    return()=>{cancelAnimationFrame(raf);removeEventListener('resize',resize)}
-  },[])
-  return <canvas ref={ref} className="webgl-field" aria-hidden="true"/>
-}
-
 export default function LandingPage(){
-  const reveal=useRef<HTMLElement>(null)
   useEffect(()=>{
     const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('is-visible')),{threshold:.12})
     document.querySelectorAll('.lumos-reveal').forEach(e=>o.observe(e))
@@ -54,7 +21,6 @@ export default function LandingPage(){
     <section className="hero">
       <video className="hero-video" autoPlay muted loop playsInline><source src="/gym-bg.mp4" type="video/mp4"/></video>
       <div className="hero-shade"/>
-      <WebGLScene/>
       <div className="hero-content">
         <div className="eyebrow"><span className="dot"/> SMALL GROUP PERSONAL TRAINING · ΑΘΗΝΑ</div>
         <p className="hero-kicker">TRAIN WITH PURPOSE.</p>
