@@ -1,220 +1,184 @@
 'use client'
-
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowDown, ArrowRight, Clock3, MoveUpRight, ShieldCheck, UsersRound } from 'lucide-react'
-
-const plans = [
-  { name: 'LUMOS 1x', price: '€50', cadence: '1 session / εβδομάδα', features: ['Small group έως 3', 'Personal coaching'], href: '/register?plan=lumos-1x' },
-  { name: 'LUMOS 2x', price: '€85', cadence: '2 sessions / εβδομάδα', features: ['Small group έως 3', 'Personal coaching'], href: '/register?plan=lumos-2x' },
-  { name: 'LUMOS 3x', price: '€120', cadence: '3 sessions / εβδομάδα', features: ['Small group έως 3', 'Personal coaching', 'Ταχύτερη πρόοδος'], featured: true, href: '/register?plan=lumos-3x' },
-]
+import { ArrowRight, Users, Clock, Shield, Star } from 'lucide-react'
 
 export default function LandingPage() {
-  const [pointer, setPointer] = useState({ x: 0, y: 0 })
-
   useEffect(() => {
-    const onMove = (event: MouseEvent) => {
-      setPointer({
-        x: (event.clientX / window.innerWidth - 0.5) * 2,
-        y: (event.clientY / window.innerHeight - 0.5) * 2,
-      })
-    }
-
-    window.addEventListener('mousemove', onMove, { passive: true })
-    return () => window.removeEventListener('mousemove', onMove)
-  }, [])
-
-  useEffect(() => {
-    const elements = document.querySelectorAll('[data-reveal]')
-    const observer = new IntersectionObserver(
-      entries => entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('is-visible')
-      }),
-      { threshold: 0.14 }
-    )
-    elements.forEach(element => observer.observe(element))
-    return () => observer.disconnect()
-  }, [])
-
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal,.reveal-scale').forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
   return (
-    <main className="lumos-page">
-      <nav className="lumos-nav">
-        <Link href="/" className="lumos-brand">
-          <Image src="/logo.png" alt="LUMOS GYM" width={38} height={38} />
-          <span>LUMOS</span>
-        </Link>
-
-        <div className="lumos-navlinks">
-          <Link href="/coach">Ο Coach</Link>
-          <Link href="/results">Αποτελέσματα</Link>
-          <Link href="/contact">Επικοινωνία</Link>
-        </div>
-
-        <div className="lumos-nav-actions">
-          <Link href="/login" className="nav-login">Σύνδεση</Link>
-          <Link href="/register" className="nav-cta">Ξεκίνα τώρα <ArrowRight size={15} /></Link>
+    <div style={{minHeight:'100vh',background:'#0A0A0A'}}>
+      <nav style={{position:'fixed',top:0,left:0,right:0,zIndex:50,background:'rgba(10,10,10,0.8)',backdropFilter:'blur(12px)',borderBottom:'1px solid #2A2A2A'}}>
+        <div className="lm-nav">
+          <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
+            <Image src="/logo.png" alt="LUMOS GYM" width={40} height={40} style={{objectFit:'contain'}} />
+            <span style={{color:'#D4A843',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em'}}>LUMOS GYM</span>
+          </div>
+          <div className="lm-navlinks">
+            <Link href="/" style={{color:'#D4A843',textDecoration:'none',fontSize:'0.875rem',fontWeight:'600'}}>Αρχική</Link>
+            <Link href="/coach" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Ο Coach</Link>
+            <Link href="/results" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Τα Αποτελέσματά μας</Link>
+            <Link href="/contact" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Επικοινωνία</Link>
+          </div>
+          <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
+            <Link href="/login" style={{color:'#888888',textDecoration:'none',padding:'8px 16px',borderRadius:'8px',fontSize:'0.875rem'}}>Σύνδεση</Link>
+            <Link href="/register" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 20px',borderRadius:'12px',textDecoration:'none',fontSize:'0.875rem'}}>Ξεκίνα τώρα</Link>
+          </div>
         </div>
       </nav>
 
-      <section className="cinematic-hero">
-        <div className="hero-media">
-          <video autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+      <section className="lm-hero" style={{position:'relative',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden'}}>
+        <div style={{position:'absolute',inset:0,zIndex:0}}>
+          <video autoPlay muted loop playsInline style={{width:'100%',height:'100%',objectFit:'cover',position:'absolute',top:0,left:0}}>
             <source src="/gym-bg.mp4" type="video/mp4" />
           </video>
-          <div className="hero-vignette" />
-          <div className="hero-grain" />
-          <div className="hero-grid" />
+          <div style={{position:'absolute',inset:0,background:'rgba(0,0,0,0.65)'}} />
         </div>
 
-        <div
-          className="hero-orbit hero-orbit-one"
-          style={{ transform: `translate3d(${pointer.x * 16}px, ${pointer.y * 10}px, 0) rotateX(${pointer.y * -3}deg) rotateY(${pointer.x * 4}deg)` }}
-        />
-        <div
-          className="hero-orbit hero-orbit-two"
-          style={{ transform: `translate3d(${pointer.x * -26}px, ${pointer.y * -18}px, 0) rotateX(${pointer.y * 5}deg) rotateY(${pointer.x * -5}deg)` }}
-        />
+        <div style={{position:'relative',zIndex:10,textAlign:'center',padding:'0 24px',maxWidth:'900px',margin:'0 auto'}}>
+          <div style={{display:'inline-flex',alignItems:'center',gap:'8px',background:'rgba(212,168,67,0.1)',border:'1px solid rgba(212,168,67,0.3)',borderRadius:'999px',padding:'8px 20px',marginBottom:'32px'}}>
+            <div style={{width:'8px',height:'8px',background:'#D4A843',borderRadius:'50%',animation:'pulse 2s infinite'}} />
+            <span style={{color:'#D4A843',fontSize:'0.875rem',fontWeight:'500'}}>Small Group Personal Training · Αθήνα</span>
+          </div>
 
-        <div className="hero-content">
-          <div className="hero-kicker"><span /> SMALL GROUP PERSONAL TRAINING · ΑΘΗΝΑ</div>
-          <p className="hero-index">01 / 04</p>
-          <h1>
-            TRAIN
-            <span>WITH</span>
-            <strong>PURPOSE.</strong>
+          <h1 style={{fontSize:'clamp(2.5rem,6vw,5rem)',fontWeight:'900',color:'#F5F5F5',lineHeight:'1.1',marginBottom:'24px'}}>
+            Προπόνηση που φέρνει<br />
+            <span style={{background:'linear-gradient(135deg,#D4A843,#E8C46A)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>
+              αποτελέσματα και αλλάζει ζωές
+            </span>
           </h1>
-          <p className="hero-copy">
-            Μικρά groups. Προσωπική καθοδήγηση. Σταθερή προπόνηση.
-            <br />Ένα studio σχεδιασμένο για πραγματική πρόοδο.
+
+          <p style={{color:'rgba(255,255,255,0.7)',fontSize:'1.125rem',maxWidth:'600px',margin:'0 auto 40px',lineHeight:'1.7'}}>
+            Μικρά groups 2–3 ατόμων, σταθερές εβδομαδιαίες ώρες, προσωπική καθοδήγηση.
           </p>
-          <div className="hero-actions">
-            <Link href="/register" className="gold-button">Γίνε Μέλος <ArrowRight size={18} /></Link>
-            <Link href="#experience" className="ghost-button">Δες το LUMOS</Link>
+
+          <div style={{display:'flex',gap:'16px',justifyContent:'center',flexWrap:'wrap'}}>
+            <Link href="/register" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'700',padding:'16px 36px',borderRadius:'12px',textDecoration:'none',fontSize:'1rem',display:'inline-flex',alignItems:'center',gap:'8px'}}>
+              Γίνε Μέλος <ArrowRight size={20} />
+            </Link>
+            <Link href="#pricing" style={{background:'transparent',color:'#F5F5F5',fontWeight:'600',padding:'16px 36px',borderRadius:'12px',textDecoration:'none',fontSize:'1rem',border:'1px solid rgba(255,255,255,0.3)'}}>
+              Δες τα Πακέτα
+            </Link>
           </div>
         </div>
 
-        <div className="hero-bottom">
-          <span>SCROLL TO EXPLORE</span>
-          <ArrowDown size={16} />
-          <span className="hero-location">ATHENS / GR</span>
+        <div style={{position:'absolute',bottom:'32px',left:'50%',transform:'translateX(-50%)',zIndex:10,animation:'bounce 2s infinite'}}>
+          <div style={{width:'2px',height:'40px',background:'linear-gradient(to bottom,#D4A843,transparent)',margin:'0 auto'}} />
         </div>
       </section>
 
-      <section id="experience" className="manifesto-section">
-        <div className="section-no">02 / 04</div>
-        <div className="manifesto-copy" data-reveal>
-          <p className="eyebrow">THE LUMOS METHOD</p>
-          <h2>Δεν έρχεσαι απλώς να γυμναστείς.</h2>
-          <p>
-            Έρχεσαι για να προπονηθείς σωστά. Με coach δίπλα σου,
-            μικρό group και συγκεκριμένο στόχο σε κάθε προπόνηση.
-          </p>
-        </div>
-
-        <div className="method-stage" data-reveal>
-          <div className="method-card method-card-back" />
-          <div className="method-card method-card-main">
-            <span>03</span>
-            <div>
-              <small>PEOPLE / SESSION</small>
-              <strong>MAX 3</strong>
-            </div>
-            <UsersRound size={26} />
-          </div>
-          <div className="method-line" />
-        </div>
-      </section>
-
-      <section className="numbers-section">
-        <div className="section-no">03 / 04</div>
-        <div className="number-grid">
-          <article data-reveal><strong>2–3</strong><span>άτομα ανά group</span></article>
-          <article data-reveal><strong>5</strong><span>ημέρες την εβδομάδα</span></article>
-          <article data-reveal><strong>100%</strong><span>προσωπική καθοδήγηση</span></article>
-        </div>
-      </section>
-
-      <section className="process-section">
-        <div className="section-heading" data-reveal>
-          <p className="eyebrow">SIMPLE. FOCUSED. PERSONAL.</p>
-          <h2>Η διαδικασία.</h2>
-        </div>
-
-        <div className="process-list">
+      <section style={{padding:'80px 24px',background:'#0A0A0A',borderTop:'1px solid #1A1A1A'}}>
+        <div style={{maxWidth:'1000px',margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:'32px'}}>
           {[
-            ['01', 'Εγγραφή & πακέτο', 'Δήλωσε τα στοιχεία σου και διάλεξε το membership που σου ταιριάζει.', UsersRound],
-            ['02', 'Πληρωμή online', 'Ασφαλής πληρωμή μέσω Stripe, εφάπαξ κάθε μήνα.', ShieldCheck],
-            ['03', 'Κλείσε τις ώρες σου', 'Διάλεξε τις σταθερές πρωινές ή απογευματινές ώρες σου.', Clock3],
-          ].map(([number, title, text, Icon]) => (
-            <article className="process-row" data-reveal key={number as string}>
-              <span className="process-number">{number as string}</span>
-              <Icon size={22} />
-              <div>
-                <h3>{title as string}</h3>
-                <p>{text as string}</p>
-              </div>
-              <MoveUpRight size={22} className="process-arrow" />
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="pricing" className="pricing-section">
-        <div className="section-heading pricing-heading" data-reveal>
-          <p className="eyebrow">CHOOSE YOUR FREQUENCY</p>
-          <h2>Το πλάνο σου.</h2>
-          <p>Σταθερές ώρες. Σταθερή προπόνηση. Σοβαρά αποτελέσματα.</p>
-        </div>
-
-        <div className="plans-grid">
-          {plans.map(plan => (
-            <article className={`plan-card ${plan.featured ? 'featured' : ''}`} data-reveal key={plan.name}>
-              {plan.featured && <div className="plan-badge">MOST POPULAR</div>}
-              <p className="plan-name">{plan.name}</p>
-              <div className="plan-price">{plan.price}<small>/μήνα</small></div>
-              <p className="plan-cadence">{plan.cadence}</p>
-              <div className="plan-divider" />
-              {plan.features.map(feature => <span className="plan-feature" key={feature}>+</span>)}
-              <div className="plan-features">
-                {plan.features.map(feature => <span key={feature}>{feature}</span>)}
-              </div>
-              <Link href={plan.href} className={plan.featured ? 'gold-button plan-button' : 'outline-button plan-button'}>
-                Επίλεξε <ArrowRight size={16} />
-              </Link>
-            </article>
-          ))}
-          <article className="plan-card premium-card" data-reveal>
-            <p className="plan-name">LUMOS PREMIUM</p>
-            <div className="plan-price word-price">CUSTOM</div>
-            <p className="plan-cadence">Για εξατομικευμένη προπόνηση.</p>
-            <div className="plan-divider" />
-            <div className="plan-features">
-              <span>Εξατομικευμένο πρόγραμμα</span>
-              <span>Ευέλικτες ώρες</span>
-              <span>Προτεραιότητα κράτησης</span>
+            {value:'2–3',label:'Άτομα ανά group'},
+            {value:'5',label:'Ημέρες την εβδομάδα'},
+            {value:'100%',label:'Προσωπική καθοδήγηση'},
+          ].map(stat => (
+            <div key={stat.label} className={`reveal d${[stat.label].indexOf(stat.label)+1}`} style={{textAlign:'center'}}>
+              <div style={{fontSize:'3rem',fontWeight:'900',color:'#D4A843',marginBottom:'8px'}}>{stat.value}</div>
+              <div style={{color:'#888888'}}>{stat.label}</div>
             </div>
-            <a href="mailto:info@lumosgym.gr" className="outline-button plan-button">Επικοινωνία <ArrowRight size={16} /></a>
-          </article>
+          ))}
         </div>
       </section>
 
-      <section className="final-cta">
-        <div className="final-bg" />
-        <div className="final-content" data-reveal>
-          <p className="eyebrow">READY WHEN YOU ARE</p>
-          <h2>MAKE YOUR<br /><span>MOVE.</span></h2>
-          <p>Οι θέσεις είναι περιορισμένες. Κάθε slot έχει max 3 άτομα.</p>
-          <Link href="/register" className="gold-button">Κλείσε τη θέση σου <ArrowRight size={18} /></Link>
+      <section style={{padding:'80px 24px'}}>
+        <div style={{maxWidth:'1000px',margin:'0 auto'}}>
+          <div style={{textAlign:'center',marginBottom:'48px'}}>
+            <h2 style={{fontSize:'2.5rem',fontWeight:'800',color:'#F5F5F5',marginBottom:'12px'}}>Πώς λειτουργεί</h2>
+            <p style={{color:'#888888',fontSize:'1.125rem'}}>Τρία βήματα για να ξεκινήσεις</p>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'24px'}}>
+            {[
+              {step:'01',icon:<Users size={28} />,title:'Εγγραφή & Πακέτο',desc:'Δήλωσε τα στοιχεία σου και διάλεξε το membership που σου ταιριάζει.'},
+              {step:'02',icon:<Shield size={28} />,title:'Πληρωμή Online',desc:'Ασφαλής πληρωμή μέσω Stripe. Εφάπαξ κάθε μήνα, χωρίς αυτόματη χρέωση.'},
+              {step:'03',icon:<Clock size={28} />,title:'Κλείσε τις Ώρες σου',desc:'Διάλεξε τις ώρες σου για όλο τον μήνα. Πρωινές και απογευματινές.'},
+            ].map(item => (
+              <div key={item.step} className='reveal-scale' style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',position:'relative',overflow:'hidden'}}>
+                <div style={{position:'absolute',top:'16px',right:'16px',fontSize:'4rem',fontWeight:'900',color:'#2A2A2A'}}>{item.step}</div>
+                <div style={{color:'#D4A843',marginBottom:'16px'}}>{item.icon}</div>
+                <h3 style={{color:'#F5F5F5',fontWeight:'700',fontSize:'1.25rem',marginBottom:'12px'}}>{item.title}</h3>
+                <p style={{color:'#888888',lineHeight:'1.6',margin:0}}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <footer className="lumos-footer">
-        <div className="lumos-brand"><Image src="/logo.png" alt="LUMOS GYM" width={32} height={32} /><span>LUMOS</span></div>
-        <span>ATHENS / GREECE</span>
-        <span>© {new Date().getFullYear()} LUMOS GYM</span>
+      <section id="pricing" style={{padding:'80px 24px',background:'#111111'}}>
+        <div style={{maxWidth:'1000px',margin:'0 auto'}}>
+          <div style={{textAlign:'center',marginBottom:'48px'}}>
+            <h2 style={{fontSize:'2.5rem',fontWeight:'800',color:'#F5F5F5',marginBottom:'12px'}}>Πακέτα Συνδρομής</h2>
+            <p style={{color:'#888888',fontSize:'1.125rem'}}>Σταθερές ώρες — σοβαρά αποτελέσματα</p>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'24px'}}>
+            <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',display:'flex',flexDirection:'column'}}>
+              <p style={{color:'#D4A843',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>LUMOS 1x</p>
+              <div style={{marginBottom:'24px'}}><span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€50</span><span style={{color:'#888888'}}>/μήνα</span></div>
+              <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
+                {['1 session / εβδομάδα','Small group (max 3)','Personal coaching'].map(f => <li key={f} style={{display:'flex',alignItems:'center',gap:'8px',color:'#888888',marginBottom:'8px'}}><Star size={14} color="#D4A843" />{f}</li>)}
+              </ul>
+              <Link href="/register?plan=lumos-1x" style={{textAlign:'center',border:'1px solid #D4A843',color:'#D4A843',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'600'}}>Επίλεξε</Link>
+            </div>
+            <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',display:'flex',flexDirection:'column'}}>
+              <p style={{color:'#D4A843',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>LUMOS 2x</p>
+              <div style={{marginBottom:'24px'}}><span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€85</span><span style={{color:'#888888'}}>/μήνα</span></div>
+              <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
+                {['2 sessions / εβδομάδα','Small group (max 3)','Personal coaching'].map(f => <li key={f} style={{display:'flex',alignItems:'center',gap:'8px',color:'#888888',marginBottom:'8px'}}><Star size={14} color="#D4A843" />{f}</li>)}
+              </ul>
+              <Link href="/register?plan=lumos-2x" style={{textAlign:'center',border:'1px solid #D4A843',color:'#D4A843',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'600'}}>Επίλεξε</Link>
+            </div>
+            <div style={{background:'linear-gradient(135deg,#1C1C1C,#222)',border:'2px solid #D4A843',borderRadius:'20px',padding:'32px',display:'flex',flexDirection:'column',position:'relative',overflow:'hidden'}}>
+              <div style={{position:'absolute',top:0,left:0,right:0,height:'4px',background:'linear-gradient(90deg,#D4A843,#E8C46A)'}} />
+              <div style={{position:'absolute',top:'16px',right:'16px',background:'#D4A843',color:'#0A0A0A',fontSize:'0.75rem',fontWeight:'700',padding:'4px 12px',borderRadius:'999px'}}>ΔΗΜΟΦΙΛΕΣ</div>
+              <p style={{color:'#D4A843',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>LUMOS 3x</p>
+              <div style={{marginBottom:'24px'}}><span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€120</span><span style={{color:'#888888'}}>/μήνα</span></div>
+              <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
+                {['3 sessions / εβδομάδα','Small group (max 3)','Personal coaching','Ταχύτερα αποτελέσματα'].map(f => <li key={f} style={{display:'flex',alignItems:'center',gap:'8px',color:'#888888',marginBottom:'8px'}}><Star size={14} color="#D4A843" />{f}</li>)}
+              </ul>
+              <Link href="/register?plan=lumos-3x" style={{textAlign:'center',background:'#D4A843',color:'#0A0A0A',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'700',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px'}}>Επίλεξε <ArrowRight size={16} /></Link>
+            </div>
+            <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',display:'flex',flexDirection:'column'}}>
+              <p style={{color:'#D4A843',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>LUMOS Premium</p>
+              <div style={{marginBottom:'24px'}}><span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>Custom</span></div>
+              <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
+                {['Εξατομικευμένο πρόγραμμα','Ευέλικτες ώρες','Προτεραιότητα κράτησης'].map(f => <li key={f} style={{display:'flex',alignItems:'center',gap:'8px',color:'#888888',marginBottom:'8px'}}><Star size={14} color="#D4A843" />{f}</li>)}
+              </ul>
+              <a href="mailto:info@lumosgym.gr" style={{textAlign:'center',border:'1px solid #2A2A2A',color:'#F5F5F5',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'600',display:'block'}}>Επικοινωνία</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style={{padding:'80px 24px',textAlign:'center'}}>
+        <div style={{maxWidth:'600px',margin:'0 auto'}}>
+          <h2 style={{fontSize:'2.5rem',fontWeight:'800',color:'#F5F5F5',marginBottom:'16px'}}>Έτοιμος να ξεκινήσεις;</h2>
+          <p style={{color:'#888888',marginBottom:'40px',fontSize:'1.125rem'}}>Οι θέσεις είναι περιορισμένες. Κάθε slot έχει max 3 άτομα.</p>
+          <Link href="/register" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'700',padding:'18px 48px',borderRadius:'12px',textDecoration:'none',fontSize:'1.125rem',display:'inline-flex',alignItems:'center',gap:'8px'}}>Κλείσε τη Θέση σου <ArrowRight size={20} /></Link>
+        </div>
+      </section>
+
+      <footer style={{borderTop:'1px solid #2A2A2A',padding:'32px 24px'}}>
+        <div style={{maxWidth:'1200px',margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:'16px'}}>
+          <div style={{display:'flex',alignItems:'center',gap:'12px'}}><Image src="/logo.png" alt="LUMOS GYM" width={32} height={32} style={{objectFit:'contain'}} /><span style={{color:'#D4A843',fontWeight:'bold',letterSpacing:'0.1em'}}>LUMOS GYM</span></div>
+          <p style={{color:'#888888',fontSize:'0.875rem',margin:0}}>© {new Date().getFullYear()} LUMOS GYM. Όλα τα δικαιώματα διατηρούνται.</p>
+        </div>
       </footer>
-    </main>
+      <style>{`
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+        @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-10px)} }
+        .reveal { opacity:0; transition: all 0.9s cubic-bezier(0.16,1,0.3,1); transform: translateY(60px); }
+        .reveal.visible { opacity:1; transform: translateY(0); }
+        .reveal-scale { opacity:0; transition: all 0.9s cubic-bezier(0.16,1,0.3,1); transform: scale(0.85); }
+        .reveal-scale.visible { opacity:1; transform: scale(1); }
+        .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+      `}</style>
+    </div>
   )
 }
