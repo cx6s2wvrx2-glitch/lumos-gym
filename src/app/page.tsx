@@ -111,6 +111,22 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <section style={{padding:'80px 24px',background:'#0A0A0A'}}>
+        <div style={{maxWidth:'1100px',margin:'0 auto'}}>
+          <div style={{textAlign:'center',marginBottom:'40px'}}>
+            <p style={{color:'#4FD1C5',fontWeight:'700',letterSpacing:'0.18em',textTransform:'uppercase',fontSize:'0.8rem',marginBottom:'12px'}}>Ο χώρος μας</p>
+            <h2 style={{fontSize:'2.5rem',fontWeight:'800',color:'#F5F5F5'}}>Εκεί που γίνεται η δουλειά</h2>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'16px'}}>
+            {['/gym-1.jpg','/gym-2.jpg','/gym-3.jpg'].map(src => (
+              <div key={src} className='reveal-scale' style={{position:'relative',borderRadius:'16px',overflow:'hidden',aspectRatio:'3/4',border:'1px solid #2A2A2A'}}>
+                <img src={src} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" style={{padding:'80px 24px',background:'#111111'}}>
         <div style={{maxWidth:'1000px',margin:'0 auto'}}>
           <div style={{textAlign:'center',marginBottom:'48px'}}>
