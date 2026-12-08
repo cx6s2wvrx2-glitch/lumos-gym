@@ -66,7 +66,7 @@ export default function ProgressPage() {
     return { name: ex, maxWeight, totalSets: logs.reduce((a, l) => a + (l.sets || 0), 0), improvement }
   })
 
-  const DAY_NAMES: Record<number, string> = { 1:'Δευτέρα', 2:'Τρίτη', 3:'Τετάρτη', 4:'Πέμπτη', 5:'Παρασκευή' }
+  const DAY_NAMES: Record<number, string> = { 1:'Δευτέρα', 2:'Τρίτη', 3:'Τετάρτη', 4:'Πέμπτη', 5:'Παρασκευή', 6:'Σάββατο' }
 
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',padding:'24px'}}>
