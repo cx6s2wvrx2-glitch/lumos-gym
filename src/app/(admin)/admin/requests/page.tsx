@@ -59,7 +59,7 @@ export default function AdminRequestsPage() {
 
   if (loading) return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',alignItems:'center',justifyContent:'center'}}>
-      <Loader2 size={40} color="#D4A843" className="animate-spin" />
+      <Loader2 size={40} color="#4FD1C5" className="animate-spin" />
     </div>
   )
 
@@ -79,10 +79,10 @@ export default function AdminRequestsPage() {
         {pending.length === 0 && <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'32px',textAlign:'center',marginBottom:'24px'}}><p style={{color:'#888888'}}>Δεν υπάρχουν εκκρεμή αιτήματα.</p></div>}
 
         {pending.map(req => (
-          <div key={req.id} style={{background:'#1C1C1C',border:'1px solid #D4A843',borderRadius:'16px',padding:'20px',marginBottom:'12px'}}>
+          <div key={req.id} style={{background:'#1C1C1C',border:'1px solid #4FD1C5',borderRadius:'16px',padding:'20px',marginBottom:'12px'}}>
             <div style={{display:'flex',justifyContent:'space-between',marginBottom:'12px'}}>
               <div>
-                <span style={{background:'rgba(212,168,67,0.2)',color:'#D4A843',fontSize:'0.75rem',fontWeight:'600',padding:'2px 10px',borderRadius:'999px'}}>{req.request_type === 'change' ? 'Αλλαγή' : 'Ακύρωση'}</span>
+                <span style={{background:'rgba(212,168,67,0.2)',color:'#4FD1C5',fontSize:'0.75rem',fontWeight:'600',padding:'2px 10px',borderRadius:'999px'}}>{req.request_type === 'change' ? 'Αλλαγή' : 'Ακύρωση'}</span>
                 <p style={{color:'#F5F5F5',fontWeight:'600',margin:'8px 0 2px'}}>{req.profile?.full_name}</p>
                 <p style={{color:'#888888',fontSize:'0.875rem',margin:0}}>{req.profile?.email}</p>
               </div>

@@ -145,7 +145,7 @@ export default function BookingPage() {
 
   if (loading) return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',alignItems:'center',justifyContent:'center'}}>
-      <Loader2 size={40} color="#D4A843" className="animate-spin" />
+      <Loader2 size={40} color="#4FD1C5" className="animate-spin" />
     </div>
   )
 
@@ -197,12 +197,12 @@ export default function BookingPage() {
                   disabled={!available || isPast}
                   style={{
                     padding:'8px 4px',borderRadius:'8px',textAlign:'center',
-                    border: isSelected ? '2px solid #D4A843' : hasBookings ? '1px solid #22C55E' : '1px solid transparent',
+                    border: isSelected ? '2px solid #4FD1C5' : hasBookings ? '1px solid #22C55E' : '1px solid transparent',
                     background: isSelected ? 'rgba(212,168,67,0.2)' : hasBookings ? 'rgba(34,197,94,0.1)' : 'transparent',
                     cursor: available && !isPast ? 'pointer' : 'not-allowed',
                     opacity: isPast || !available ? 0.3 : 1,
                   }}>
-                  <span style={{color: isSelected ? '#D4A843' : hasBookings ? '#22C55E' : '#F5F5F5', fontSize:'0.875rem', fontWeight: isSelected ? '700' : '400'}}>
+                  <span style={{color: isSelected ? '#4FD1C5' : hasBookings ? '#22C55E' : '#F5F5F5', fontSize:'0.875rem', fontWeight: isSelected ? '700' : '400'}}>
                     {day.getDate()}
                   </span>
                   {hasBookings && <div style={{width:'4px',height:'4px',background:'#22C55E',borderRadius:'50%',margin:'2px auto 0'}} />}
@@ -215,7 +215,7 @@ export default function BookingPage() {
 
         {selectedDate && (
           <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'24px'}}>
-            <h3 style={{color:'#D4A843',fontWeight:'600',marginBottom:'16px'}}>
+            <h3 style={{color:'#4FD1C5',fontWeight:'600',marginBottom:'16px'}}>
               {DAY_NAMES[selectedDate.getDay()]} {selectedDate.getDate()} {MONTH_NAMES[selectedDate.getMonth()]}
             </h3>
             <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(140px,1fr))',gap:'8px'}}>
@@ -228,15 +228,15 @@ export default function BookingPage() {
                     onClick={() => booking ? handleCancel(booking.id) : handleBook(slot.id, selectedDate)}
                     style={{
                       padding:'16px',borderRadius:'12px',textAlign:'left',
-                      border: booking ? '2px solid #D4A843' : '1px solid #2A2A2A',
+                      border: booking ? '2px solid #4FD1C5' : '1px solid #2A2A2A',
                       background: booking ? 'rgba(212,168,67,0.15)' : '#141414',
                       cursor:'pointer',
                     }}>
-                    <p style={{color: booking ? '#D4A843' : '#F5F5F5',fontWeight:'700',fontSize:'1.25rem',margin:'0 0 4px'}}>
+                    <p style={{color: booking ? '#4FD1C5' : '#F5F5F5',fontWeight:'700',fontSize:'1.25rem',margin:'0 0 4px'}}>
                       {slot.time_start?.substring(0,5)}
                     </p>
                     {booking
-                      ? <p style={{color:'#D4A843',fontSize:'0.7rem',margin:0,fontWeight:'600'}}>✓ Κλεισμένο — Πάτα για ακύρωση</p>
+                      ? <p style={{color:'#4FD1C5',fontSize:'0.7rem',margin:0,fontWeight:'600'}}>✓ Κλεισμένο — Πάτα για ακύρωση</p>
                       : <p style={{color:'#22C55E',fontSize:'0.7rem',margin:0}}>● Διαθέσιμο</p>
                     }
                   </button>
@@ -259,7 +259,7 @@ export default function BookingPage() {
                       <p style={{color:'#F5F5F5',fontWeight:'500',margin:'0 0 2px'}}>
                         {new Date(b.session_date + 'T00:00:00').toLocaleDateString('el-GR', {weekday:'long',day:'numeric',month:'long'})}
                       </p>
-                      <p style={{color:'#D4A843',fontSize:'0.875rem',margin:0}}>{b.slot?.time_start?.substring(0,5)}</p>
+                      <p style={{color:'#4FD1C5',fontSize:'0.875rem',margin:0}}>{b.slot?.time_start?.substring(0,5)}</p>
                     </div>
                     <button onClick={() => handleCancel(b.id)}
                       style={{color:'#EF4444',background:'transparent',border:'1px solid rgba(239,68,68,0.3)',borderRadius:'8px',padding:'4px 12px',cursor:'pointer',fontSize:'0.75rem'}}>
@@ -272,7 +272,7 @@ export default function BookingPage() {
         )}
 
         <div style={{marginTop:'24px',background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px'}}>
-          <p style={{color:'#D4A843',fontSize:'0.75rem',fontWeight:'600',marginBottom:'4px'}}>📌 Σημαντικό</p>
+          <p style={{color:'#4FD1C5',fontSize:'0.75rem',fontWeight:'600',marginBottom:'4px'}}>📌 Σημαντικό</p>
           <p style={{color:'#888888',fontSize:'0.75rem',lineHeight:'1.5',margin:0}}>Κλείσε τις προπονήσεις σου για όλο τον μήνα. Σε αργίες δεν γίνονται μαθήματα. Για αλλαγές στέλνεις αίτημα.</p>
         </div>
       </div>

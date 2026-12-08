@@ -50,7 +50,7 @@ export default function PaymentSuccessPage() {
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',alignItems:'center',justifyContent:'center',padding:'24px'}}>
       <div style={{textAlign:'center',maxWidth:'480px'}}>
         <div style={{color:'#22C55E',marginBottom:'24px',display:'flex',justifyContent:'center'}}>
-          {state === 'checking' ? <Loader2 size={80} className="animate-spin" color="#D4A843" /> : <CheckCircle2 size={80} />}
+          {state === 'checking' ? <Loader2 size={80} className="animate-spin" color="#4FD1C5" /> : <CheckCircle2 size={80} />}
         </div>
 
         {state === 'checking' && (
@@ -64,7 +64,7 @@ export default function PaymentSuccessPage() {
           <>
             <h1 style={{fontSize:'2rem',fontWeight:'bold',color:'#F5F5F5',marginBottom:'12px'}}>Η συνδρομή σου ενεργοποιήθηκε!</h1>
             <p style={{color:'#888888',marginBottom:'32px'}}>Σε μεταφέρουμε στον λογαριασμό σου...</p>
-            <Link href="/dashboard" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'14px 32px',borderRadius:'12px',textDecoration:'none',display:'inline-flex',alignItems:'center',gap:'8px'}}>
+            <Link href="/dashboard" style={{background:'#4FD1C5',color:'#0A0A0A',fontWeight:'600',padding:'14px 32px',borderRadius:'12px',textDecoration:'none',display:'inline-flex',alignItems:'center',gap:'8px'}}>
               Στον λογαριασμό μου <ArrowRight size={18} />
             </Link>
           </>
@@ -74,7 +74,7 @@ export default function PaymentSuccessPage() {
           <>
             <h1 style={{fontSize:'2rem',fontWeight:'bold',color:'#F5F5F5',marginBottom:'12px'}}>Η πληρωμή ολοκληρώθηκε!</h1>
             <p style={{color:'#888888',marginBottom:'32px'}}>Η ενεργοποίηση της συνδρομής μπορεί να πάρει λίγα δευτερόλεπτα. Μπες στον λογαριασμό σου και κάνε ανανέωση αν χρειαστεί.</p>
-            <Link href="/dashboard" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'14px 32px',borderRadius:'12px',textDecoration:'none',display:'inline-flex',alignItems:'center',gap:'8px'}}>
+            <Link href="/dashboard" style={{background:'#4FD1C5',color:'#0A0A0A',fontWeight:'600',padding:'14px 32px',borderRadius:'12px',textDecoration:'none',display:'inline-flex',alignItems:'center',gap:'8px'}}>
               Στον λογαριασμό μου <ArrowRight size={18} />
             </Link>
           </>

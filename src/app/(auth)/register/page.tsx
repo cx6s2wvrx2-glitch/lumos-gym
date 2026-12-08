@@ -7,9 +7,9 @@ import { ArrowRight, ArrowLeft, Check, Loader2, Star, AlertCircle } from 'lucide
 
 const STEPS = ['Στοιχεία', 'Προφίλ', 'Πακέτο', 'Επιβεβαίωση']
 const PLANS = [
-  { slug: 'lumos-2x', name: 'LUMOS 2x', price: '85', period: '/μήνα', features: ['2 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching'], featured: false },
-  { slug: 'lumos-3x', name: 'LUMOS 3x', price: '120', period: '/μήνα', features: ['3 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching', 'Ταχύτερα αποτελέσματα'], featured: true },
-  { slug: 'lumos-premium', name: 'LUMOS Premium', price: 'Custom', period: '', features: ['Εξατομικευμένο πρόγραμμα', 'Ευέλικτες ώρες', 'Προτεραιότητα κράτησης'], featured: false },
+  { slug: 'lumos-2x', name: 'THRV 2x', price: '85', period: '/μήνα', features: ['2 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching'], featured: false },
+  { slug: 'lumos-3x', name: 'THRV 3x', price: '120', period: '/μήνα', features: ['3 sessions / εβδομάδα', 'Small group (max 3)', 'Personal coaching', 'Ταχύτερα αποτελέσματα'], featured: true },
+  { slug: 'lumos-premium', name: 'THRV Premium', price: 'Custom', period: '', features: ['Εξατομικευμένο πρόγραμμα', 'Ευέλικτες ώρες', 'Προτεραιότητα κράτησης'], featured: false },
 ]
 const GOALS = ['Απώλεια βάρους', 'Μυϊκή ανάπτυξη', 'Δύναμη & αντοχή', 'Βελτίωση φυσικής κατάστασης', 'Αποκατάσταση τραυματισμού', 'Γενική υγεία & ευεξία']
 
@@ -94,12 +94,12 @@ function RegisterForm() {
     return (
       <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',flexDirection:'column'}}>
         <div style={{padding:'24px'}}>
-          <Link href="/" style={{color:'#D4A843',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em',textDecoration:'none'}}>LUMOS GYM</Link>
+          <Link href="/" style={{color:'#4FD1C5',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em',textDecoration:'none'}}>THRV</Link>
         </div>
         <div style={{flex:1,display:'flex',alignItems:'center',justifyContent:'center',padding:'32px 16px'}}>
           <div style={{width:'100%',maxWidth:'480px',textAlign:'center'}}>
             <div className="lumos-card">
-              <div style={{width:'56px',height:'56px',borderRadius:'50%',background:'rgba(212,168,67,0.15)',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 16px'}}><Check size={28} color="#D4A843" /></div>
+              <div style={{width:'56px',height:'56px',borderRadius:'50%',background:'rgba(212,168,67,0.15)',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 16px'}}><Check size={28} color="#4FD1C5" /></div>
               <h2 style={{fontSize:'1.5rem',fontWeight:'bold',color:'#F5F5F5',margin:'0 0 8px'}}>Ο λογαριασμός σου δημιουργήθηκε!</h2>
               <p style={{color:'#888888',lineHeight:'1.6',margin:'0 0 20px'}}>Για να ενεργοποιηθεί η συνδρομή σου, πλήρωσε τον προπονητή σου στον χώρο. Μόλις γίνει αυτό, μπορείς να συνδεθείς και να κλείσεις τις ώρες σου.</p>
               <Link href="/login" className="btn-primary" style={{display:'inline-flex',padding:'12px 28px',textDecoration:'none'}}>Σύνδεση<ArrowRight size={16} /></Link>
@@ -113,7 +113,7 @@ function RegisterForm() {
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',flexDirection:'column'}}>
       <div style={{padding:'24px'}}>
-        <Link href="/" style={{color:'#D4A843',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em',textDecoration:'none'}}>LUMOS GYM</Link>
+        <Link href="/" style={{color:'#4FD1C5',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em',textDecoration:'none'}}>THRV</Link>
       </div>
       <div style={{flex:1,display:'flex',alignItems:'flex-start',justifyContent:'center',padding:'32px 16px'}}>
         <div style={{width:'100%',maxWidth:'520px'}}>
@@ -121,12 +121,12 @@ function RegisterForm() {
             {STEPS.map((label, i) => (
               <div key={label} style={{display:'flex',alignItems:'center',gap:'8px'}}>
                 <div style={{display:'flex',flexDirection:'column',alignItems:'center'}}>
-                  <div style={{width:'32px',height:'32px',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'0.875rem',fontWeight:'500',background: i < step ? '#D4A843' : i === step ? 'transparent' : '#2A2A2A',border: i === step ? '2px solid #D4A843' : 'none',color: i < step ? '#0A0A0A' : i === step ? '#D4A843' : '#888888'}}>
+                  <div style={{width:'32px',height:'32px',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'0.875rem',fontWeight:'500',background: i < step ? '#4FD1C5' : i === step ? 'transparent' : '#2A2A2A',border: i === step ? '2px solid #4FD1C5' : 'none',color: i < step ? '#0A0A0A' : i === step ? '#4FD1C5' : '#888888'}}>
                     {i < step ? <Check size={16} /> : i + 1}
                   </div>
-                  <span style={{fontSize:'0.75rem',marginTop:'4px',color: i === step ? '#D4A843' : '#888888'}}>{label}</span>
+                  <span style={{fontSize:'0.75rem',marginTop:'4px',color: i === step ? '#4FD1C5' : '#888888'}}>{label}</span>
                 </div>
-                {i < STEPS.length - 1 && <div style={{width:'48px',height:'2px',marginBottom:'16px',background: i < step ? '#D4A843' : '#2A2A2A'}} />}
+                {i < STEPS.length - 1 && <div style={{width:'48px',height:'2px',marginBottom:'16px',background: i < step ? '#4FD1C5' : '#2A2A2A'}} />}
               </div>
             ))}
           </div>
@@ -157,7 +157,7 @@ function RegisterForm() {
                     <label className="lumos-label">Στόχος προπόνησης *</label>
                     <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px'}}>
                       {GOALS.map(goal => (
-                        <button key={goal} type="button" onClick={() => update('training_goal', goal)} style={{padding:'10px 12px',borderRadius:'12px',fontSize:'0.875rem',textAlign:'left',border: form.training_goal === goal ? '1px solid #D4A843' : '1px solid #2A2A2A',background: form.training_goal === goal ? 'rgba(212,168,67,0.2)' : '#141414',color: form.training_goal === goal ? '#D4A843' : '#888888',cursor:'pointer'}}>
+                        <button key={goal} type="button" onClick={() => update('training_goal', goal)} style={{padding:'10px 12px',borderRadius:'12px',fontSize:'0.875rem',textAlign:'left',border: form.training_goal === goal ? '1px solid #4FD1C5' : '1px solid #2A2A2A',background: form.training_goal === goal ? 'rgba(212,168,67,0.2)' : '#141414',color: form.training_goal === goal ? '#4FD1C5' : '#888888',cursor:'pointer'}}>
                           {goal}
                         </button>
                       ))}
@@ -180,14 +180,14 @@ function RegisterForm() {
                 </div>
                 <div style={{display:'flex',flexDirection:'column',gap:'12px'}}>
                   {PLANS.map(plan => (
-                    <button key={plan.slug} type="button" onClick={() => update('selected_plan', plan.slug)} style={{textAlign:'left',borderRadius:'16px',padding:'20px',border: form.selected_plan === plan.slug ? '1px solid #D4A843' : '1px solid #2A2A2A',background: form.selected_plan === plan.slug ? 'rgba(212,168,67,0.1)' : '#141414',cursor:'pointer',position:'relative'}}>
-                      {plan.featured && <span style={{position:'absolute',top:'12px',right:'12px',background:'#D4A843',color:'#0A0A0A',fontSize:'0.7rem',fontWeight:'bold',padding:'2px 8px',borderRadius:'999px'}}>ΔΗΜΟΦΙΛΕΣ</span>}
+                    <button key={plan.slug} type="button" onClick={() => update('selected_plan', plan.slug)} style={{textAlign:'left',borderRadius:'16px',padding:'20px',border: form.selected_plan === plan.slug ? '1px solid #4FD1C5' : '1px solid #2A2A2A',background: form.selected_plan === plan.slug ? 'rgba(212,168,67,0.1)' : '#141414',cursor:'pointer',position:'relative'}}>
+                      {plan.featured && <span style={{position:'absolute',top:'12px',right:'12px',background:'#4FD1C5',color:'#0A0A0A',fontSize:'0.7rem',fontWeight:'bold',padding:'2px 8px',borderRadius:'999px'}}>ΔΗΜΟΦΙΛΕΣ</span>}
                       <div style={{display:'flex',justifyContent:'space-between',marginBottom:'12px'}}>
-                        <p style={{color:'#D4A843',fontSize:'0.875rem',fontWeight:'500',margin:0}}>{plan.name}</p>
+                        <p style={{color:'#4FD1C5',fontSize:'0.875rem',fontWeight:'500',margin:0}}>{plan.name}</p>
                         <div><span style={{fontSize:'1.5rem',fontWeight:'bold',color:'#F5F5F5'}}>€{plan.price}</span><span style={{color:'#888888',fontSize:'0.875rem'}}>{plan.period}</span></div>
                       </div>
                       <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
-                        {plan.features.map(f => <span key={f} style={{display:'flex',alignItems:'center',gap:'4px',fontSize:'0.75rem',color:'#888888'}}><Star size={12} color="#D4A843" />{f}</span>)}
+                        {plan.features.map(f => <span key={f} style={{display:'flex',alignItems:'center',gap:'4px',fontSize:'0.75rem',color:'#888888'}}><Star size={12} color="#4FD1C5" />{f}</span>)}
                       </div>
                     </button>
                   ))}
@@ -214,7 +214,7 @@ function RegisterForm() {
                     <p style={{color:'#888888',fontSize:'0.75rem',fontWeight:'500',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:'12px'}}>Πακέτο</p>
                     <div style={{display:'flex',justifyContent:'space-between',marginBottom:'8px'}}>
                       <span style={{color:'#888888',fontSize:'0.875rem'}}>Πακέτο</span>
-                      <span style={{color:'#D4A843',fontWeight:'600'}}>{selectedPlan?.name}</span>
+                      <span style={{color:'#4FD1C5',fontWeight:'600'}}>{selectedPlan?.name}</span>
                     </div>
                     <div style={{display:'flex',justifyContent:'space-between'}}>
                       <span style={{color:'#888888',fontSize:'0.875rem'}}>Τιμή</span>
@@ -222,7 +222,7 @@ function RegisterForm() {
                     </div>
                   </div>
                   <div style={{background:'rgba(212,168,67,0.05)',border:'1px solid rgba(212,168,67,0.2)',borderRadius:'12px',padding:'16px'}}>
-                    <p style={{color:'#D4A843',fontSize:'0.75rem',fontWeight:'600',marginBottom:'4px',textTransform:'uppercase'}}>Πολιτική Ακύρωσης</p>
+                    <p style={{color:'#4FD1C5',fontSize:'0.75rem',fontWeight:'600',marginBottom:'4px',textTransform:'uppercase'}}>Πολιτική Ακύρωσης</p>
                     <p style={{color:'#888888',fontSize:'0.75rem',lineHeight:'1.5',margin:0}}>Τα μαθήματα δεν αναπληρώνονται εάν ακυρωθούν τελευταία στιγμή, εκτός λόγων υγείας.</p>
                   </div>
                   <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'12px',padding:'16px'}}>
@@ -271,7 +271,7 @@ function RegisterForm() {
           </div>
 
           <p style={{textAlign:'center',color:'#888888',fontSize:'0.875rem',marginTop:'24px'}}>
-            Έχεις ήδη λογαριασμό; <Link href="/login" style={{color:'#D4A843',fontWeight:'500',textDecoration:'none'}}>Σύνδεση</Link>
+            Έχεις ήδη λογαριασμό; <Link href="/login" style={{color:'#4FD1C5',fontWeight:'500',textDecoration:'none'}}>Σύνδεση</Link>
           </p>
         </div>
       </div>
