@@ -149,7 +149,7 @@ export default function LandingPage() {
               <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
                 {['Εξατομικευμένο πρόγραμμα','Ευέλικτες ώρες','Προτεραιότητα κράτησης'].map(f => <li key={f} style={{display:'flex',alignItems:'center',gap:'8px',color:'#888888',marginBottom:'8px'}}><Star size={14} color="#4FD1C5" />{f}</li>)}
               </ul>
-              <a href="mailto:info@lumosgym.gr" style={{textAlign:'center',border:'1px solid #2A2A2A',color:'#F5F5F5',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'600',display:'block'}}>Επικοινωνία</a>
+              <a href="mailto:nick7back@hotmail.com" style={{textAlign:'center',border:'1px solid #2A2A2A',color:'#F5F5F5',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'600',display:'block'}}>Επικοινωνία</a>
             </div>
           </div>
         </div>
