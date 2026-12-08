@@ -50,7 +50,7 @@ export default function ProgressPage() {
 
   if (loading) return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',alignItems:'center',justifyContent:'center'}}>
-      <Loader2 size={40} color="#D4A843" className="animate-spin" />
+      <Loader2 size={40} color="#4FD1C5" className="animate-spin" />
     </div>
   )
 
@@ -79,12 +79,12 @@ export default function ProgressPage() {
         <p style={{color:'#888888',marginBottom:'32px'}}>Η πρόοδός σου και τα στοιχεία συνδρομής σου</p>
 
         {/* Membership Info */}
-        <div style={{background:'linear-gradient(135deg,#1C1C1C,#222)',border:'1px solid #D4A843',borderRadius:'20px',padding:'24px',marginBottom:'24px',position:'relative',overflow:'hidden'}}>
-          <div style={{position:'absolute',top:0,left:0,right:0,height:'3px',background:'linear-gradient(90deg,#D4A843,#E8C46A)'}} />
+        <div style={{background:'linear-gradient(135deg,#1C1C1C,#222)',border:'1px solid #4FD1C5',borderRadius:'20px',padding:'24px',marginBottom:'24px',position:'relative',overflow:'hidden'}}>
+          <div style={{position:'absolute',top:0,left:0,right:0,height:'3px',background:'linear-gradient(90deg,#4FD1C5,#8FF0E4)'}} />
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',flexWrap:'wrap',gap:'16px'}}>
             <div>
               <p style={{color:'#888888',fontSize:'0.875rem',marginBottom:'4px'}}>Ενεργή Συνδρομή</p>
-              <h2 style={{color:'#D4A843',fontWeight:'800',fontSize:'1.75rem',margin:'0 0 8px'}}>{membership?.membership?.name || 'Χωρίς συνδρομή'}</h2>
+              <h2 style={{color:'#4FD1C5',fontWeight:'800',fontSize:'1.75rem',margin:'0 0 8px'}}>{membership?.membership?.name || 'Χωρίς συνδρομή'}</h2>
               <p style={{color:'#22C55E',fontSize:'0.875rem',margin:0}}>● Ενεργή</p>
             </div>
             <div style={{textAlign:'right'}}>
@@ -103,7 +103,7 @@ export default function ProgressPage() {
         {/* Stats */}
         <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:'16px',marginBottom:'24px'}}>
           {[
-            { icon:<Dumbbell size={20} color="#D4A843" />, label:'Συνεδρίες', value: totalSessions },
+            { icon:<Dumbbell size={20} color="#4FD1C5" />, label:'Συνεδρίες', value: totalSessions },
             { icon:<TrendingUp size={20} color="#22C55E" />, label:'Συνολικός Όγκος', value: `${totalVolume.toFixed(0)} kg` },
             { icon:<Award size={20} color="#F59E0B" />, label:'Ασκήσεις', value: uniqueExercises.length },
             { icon:<Calendar size={20} color="#818CF8" />, label:'Εβδ. Προπονήσεις', value: membership?.membership?.sessions_per_week || 0 },
@@ -119,7 +119,7 @@ export default function ProgressPage() {
         {/* Weekly Schedule */}
         <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'24px',marginBottom:'24px'}}>
           <h3 style={{color:'#F5F5F5',fontWeight:'600',marginBottom:'16px',display:'flex',alignItems:'center',gap:'8px'}}>
-            <Calendar size={18} color="#D4A843" />Σταθερές Ώρες
+            <Calendar size={18} color="#4FD1C5" />Σταθερές Ώρες
           </h3>
           {bookings.length === 0 ? (
             <p style={{color:'#888888'}}>Δεν έχεις κλείσει ώρες ακόμα.</p>
@@ -127,7 +127,7 @@ export default function ProgressPage() {
             <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
               {bookings.sort((a,b) => a.slot?.day_of_week - b.slot?.day_of_week).map(b => (
                 <div key={b.id} style={{background:'rgba(212,168,67,0.1)',border:'1px solid rgba(212,168,67,0.3)',borderRadius:'10px',padding:'8px 16px'}}>
-                  <p style={{color:'#D4A843',fontWeight:'600',fontSize:'0.875rem',margin:'0 0 2px'}}>{DAY_NAMES[b.slot?.day_of_week]}</p>
+                  <p style={{color:'#4FD1C5',fontWeight:'600',fontSize:'0.875rem',margin:'0 0 2px'}}>{DAY_NAMES[b.slot?.day_of_week]}</p>
                   <p style={{color:'#F5F5F5',fontWeight:'700',margin:0}}>{b.slot?.time_start?.substring(0,5)}</p>
                 </div>
               ))}
@@ -139,7 +139,7 @@ export default function ProgressPage() {
         {exerciseStats.length > 0 && (
           <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'24px',marginBottom:'24px'}}>
             <h3 style={{color:'#F5F5F5',fontWeight:'600',marginBottom:'16px',display:'flex',alignItems:'center',gap:'8px'}}>
-              <TrendingUp size={18} color="#D4A843" />Πρόοδος Ασκήσεων
+              <TrendingUp size={18} color="#4FD1C5" />Πρόοδος Ασκήσεων
             </h3>
             <div style={{display:'flex',flexDirection:'column',gap:'12px'}}>
               {exerciseStats.map(ex => (
@@ -169,7 +169,7 @@ export default function ProgressPage() {
         {workoutLogs.length > 0 && (
           <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'24px'}}>
             <h3 style={{color:'#F5F5F5',fontWeight:'600',marginBottom:'16px',display:'flex',alignItems:'center',gap:'8px'}}>
-              <Dumbbell size={18} color="#D4A843" />Πρόσφατες Προπονήσεις
+              <Dumbbell size={18} color="#4FD1C5" />Πρόσφατες Προπονήσεις
             </h3>
             {Object.entries(
               workoutLogs.reduce((acc: any, log) => {
@@ -179,7 +179,7 @@ export default function ProgressPage() {
               }, {})
             ).slice(0,5).map(([date, logs]: [string, any]) => (
               <div key={date} style={{marginBottom:'16px',borderBottom:'1px solid #2A2A2A',paddingBottom:'16px'}}>
-                <p style={{color:'#D4A843',fontWeight:'600',marginBottom:'8px'}}>{new Date(date).toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long'})}</p>
+                <p style={{color:'#4FD1C5',fontWeight:'600',marginBottom:'8px'}}>{new Date(date).toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long'})}</p>
                 <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:'8px'}}>
                   {logs.map((log: any) => (
                     <div key={log.id} style={{background:'#141414',borderRadius:'10px',padding:'12px'}}>

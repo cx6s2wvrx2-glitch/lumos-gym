@@ -28,7 +28,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-[#0A0A0A] flex flex-col">
       <div className="p-6">
-        <Link href="/" className="text-[#D4A843] font-bold text-xl tracking-widest">LUMOS GYM</Link>
+        <Link href="/" className="text-[#4FD1C5] font-bold text-xl tracking-widest">THRV</Link>
       </div>
       <div className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
@@ -52,7 +52,7 @@ export default function LoginPage() {
                 </div>
               </div>
               <div className="text-right -mt-2">
-                <Link href="/forgot-password" className="text-[#888888] hover:text-[#D4A843] text-sm">Ξέχασες τον κωδικό;</Link>
+                <Link href="/forgot-password" className="text-[#888888] hover:text-[#4FD1C5] text-sm">Ξέχασες τον κωδικό;</Link>
               </div>
               {error && <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3"><p className="text-red-400 text-sm">{error}</p></div>}
               <button type="submit" disabled={loading} className="btn-primary w-full py-3.5">
@@ -61,7 +61,7 @@ export default function LoginPage() {
             </form>
           </div>
           <p className="text-center text-[#888888] text-sm mt-6">
-            Δεν έχεις λογαριασμό; <Link href="/register" className="text-[#D4A843] hover:text-[#E8C46A] font-medium">Εγγραφή</Link>
+            Δεν έχεις λογαριασμό; <Link href="/register" className="text-[#4FD1C5] hover:text-[#8FF0E4] font-medium">Εγγραφή</Link>
           </p>
         </div>
       </div>

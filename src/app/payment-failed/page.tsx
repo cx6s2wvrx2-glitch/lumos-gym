@@ -10,7 +10,7 @@ export default function PaymentFailedPage() {
         </div>
         <h1 style={{fontSize:'2rem',fontWeight:'bold',color:'#F5F5F5',marginBottom:'12px'}}>Η πληρωμή απέτυχε</h1>
         <p style={{color:'#888888',marginBottom:'32px'}}>Κάτι πήγε στραβά με την πληρωμή σου. Δοκίμασε ξανά.</p>
-        <Link href="/membership" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'14px 32px',borderRadius:'12px',textDecoration:'none',display:'inline-flex',alignItems:'center',gap:'8px'}}>
+        <Link href="/membership" style={{background:'#4FD1C5',color:'#0A0A0A',fontWeight:'600',padding:'14px 32px',borderRadius:'12px',textDecoration:'none',display:'inline-flex',alignItems:'center',gap:'8px'}}>
           Δοκίμασε ξανά <ArrowRight size={18} />
         </Link>
       </div>

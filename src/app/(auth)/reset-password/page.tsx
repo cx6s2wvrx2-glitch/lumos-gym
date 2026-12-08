@@ -37,7 +37,7 @@ export default function ResetPasswordPage() {
   return (
     <div className="min-h-screen bg-[#0A0A0A] flex flex-col">
       <div className="p-6">
-        <Link href="/" className="text-[#D4A843] font-bold text-xl tracking-widest">LUMOS GYM</Link>
+        <Link href="/" className="text-[#4FD1C5] font-bold text-xl tracking-widest">THRV</Link>
       </div>
       <div className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">

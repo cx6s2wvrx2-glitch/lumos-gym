@@ -79,7 +79,7 @@ export default function AdminPage() {
 
   if (loading) return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',alignItems:'center',justifyContent:'center'}}>
-      <Loader2 size={40} color="#D4A843" className="animate-spin" />
+      <Loader2 size={40} color="#4FD1C5" className="animate-spin" />
     </div>
   )
 
@@ -108,7 +108,7 @@ export default function AdminPage() {
   const fmt = (d) => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`
   const weekLabel = `Εβδομάδα ${weekOffset===0?'τρέχουσα':weekOffset>0?'+'+weekOffset:weekOffset} · ${fmt(weekStart)}–${fmt(weekEnd)}`
 
-  const thStyle = { padding:'10px 8px', background:'#141414', color:'#D4A843', fontSize:'0.8rem', fontWeight:'700', border:'1px solid #2A2A2A', textTransform:'uppercase', letterSpacing:'0.03em' }
+  const thStyle = { padding:'10px 8px', background:'#141414', color:'#4FD1C5', fontSize:'0.8rem', fontWeight:'700', border:'1px solid #2A2A2A', textTransform:'uppercase', letterSpacing:'0.03em' }
   const timeCellStyle = { padding:'10px 8px', background:'#141414', color:'#F5F5F5', fontSize:'0.95rem', fontWeight:'700', border:'1px solid #2A2A2A', textAlign:'center', whiteSpace:'nowrap' }
   const gridCellStyle = { padding:'6px', border:'1px solid #2A2A2A', verticalAlign:'top', minWidth:'120px' }
   const nameChipStyle = { background:'rgba(212,168,67,0.12)', color:'#F5F5F5', fontSize:'0.78rem', borderRadius:'6px', padding:'4px 8px', marginBottom:'4px', lineHeight:'1.2' }
@@ -116,7 +116,7 @@ export default function AdminPage() {
   return (
     <div style={{minHeight:'100vh',background:'#0A0A0A'}}>
       <nav style={{borderBottom:'1px solid #2A2A2A',padding:'16px 24px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
-        <span style={{color:'#D4A843',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em'}}>LUMOS GYM <span style={{color:'#888888',fontSize:'0.75rem'}}>ADMIN</span></span>
+        <span style={{color:'#4FD1C5',fontWeight:'bold',fontSize:'1.25rem',letterSpacing:'0.1em'}}>THRV <span style={{color:'#888888',fontSize:'0.75rem'}}>ADMIN</span></span>
         <button onClick={handleLogout} style={{background:'transparent',border:'none',cursor:'pointer',color:'#888888',display:'flex',alignItems:'center',gap:'4px'}}>
           <LogOut size={16} /><span style={{fontSize:'0.875rem'}}>Έξοδος</span>
         </button>
@@ -125,7 +125,7 @@ export default function AdminPage() {
       <div style={{maxWidth:'1200px',margin:'0 auto',padding:'32px 24px'}}>
         <div style={{display:'flex',gap:'8px',marginBottom:'32px',borderBottom:'1px solid #2A2A2A',paddingBottom:'0',flexWrap:'wrap'}}>
           {['overview','members','schedule','cash'].map(tab => (
-            <button key={tab} onClick={() => setActiveTab(tab)} style={{padding:'10px 20px',background:'transparent',border:'none',cursor:'pointer',color:activeTab===tab?'#D4A843':'#888888',fontWeight:activeTab===tab?'600':'400',borderBottom:activeTab===tab?'2px solid #D4A843':'2px solid transparent',fontSize:'0.875rem'}}>
+            <button key={tab} onClick={() => setActiveTab(tab)} style={{padding:'10px 20px',background:'transparent',border:'none',cursor:'pointer',color:activeTab===tab?'#4FD1C5':'#888888',fontWeight:activeTab===tab?'600':'400',borderBottom:activeTab===tab?'2px solid #4FD1C5':'2px solid transparent',fontSize:'0.875rem'}}>
               {tab === 'overview' ? 'Επισκόπηση' : tab === 'members' ? 'Μέλη' : tab === 'schedule' ? 'Πρόγραμμα' : 'Μετρητά'}
             </button>
           ))}
@@ -135,9 +135,9 @@ export default function AdminPage() {
           <div>
             <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'16px',marginBottom:'32px'}}>
               {[
-                { label:'Συνολικά Μέλη', value:stats.totalMembers, icon:<Users size={20} color="#D4A843" /> },
-                { label:'Ενεργές Συνδρομές', value:stats.activeMembers, icon:<CreditCard size={20} color="#D4A843" /> },
-                { label:'Συνολικές Κρατήσεις', value:stats.totalBookings, icon:<Calendar size={20} color="#D4A843" /> },
+                { label:'Συνολικά Μέλη', value:stats.totalMembers, icon:<Users size={20} color="#4FD1C5" /> },
+                { label:'Ενεργές Συνδρομές', value:stats.activeMembers, icon:<CreditCard size={20} color="#4FD1C5" /> },
+                { label:'Συνολικές Κρατήσεις', value:stats.totalBookings, icon:<Calendar size={20} color="#4FD1C5" /> },
               ].map(stat => (
                 <div key={stat.label} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'20px'}}>
                   <div style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'12px'}}>{stat.icon}<span style={{color:'#888888',fontSize:'0.875rem'}}>{stat.label}</span></div>
@@ -178,9 +178,9 @@ export default function AdminPage() {
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'16px',gap:'12px',flexWrap:'wrap'}}>
               <span style={{color:'#F5F5F5',fontWeight:'700',fontSize:'1rem'}}>{weekLabel}</span>
               <div style={{display:'flex',gap:'8px',alignItems:'center'}}>
-                <button onClick={() => setWeekOffset(w => w-1)} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',color:'#D4A843',borderRadius:'8px',padding:'6px 10px',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'0.8rem'}}><ChevronLeft size={16}/>Προηγ.</button>
-                <button onClick={() => setWeekOffset(0)} style={{background:weekOffset===0?'#D4A843':'#1C1C1C',border:'1px solid #2A2A2A',color:weekOffset===0?'#0A0A0A':'#888',borderRadius:'8px',padding:'6px 12px',cursor:'pointer',fontSize:'0.8rem',fontWeight:'600'}}>Τρέχουσα</button>
-                <button onClick={() => setWeekOffset(w => w+1)} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',color:'#D4A843',borderRadius:'8px',padding:'6px 10px',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'0.8rem'}}>Επόμ.<ChevronRight size={16}/></button>
+                <button onClick={() => setWeekOffset(w => w-1)} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',color:'#4FD1C5',borderRadius:'8px',padding:'6px 10px',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'0.8rem'}}><ChevronLeft size={16}/>Προηγ.</button>
+                <button onClick={() => setWeekOffset(0)} style={{background:weekOffset===0?'#4FD1C5':'#1C1C1C',border:'1px solid #2A2A2A',color:weekOffset===0?'#0A0A0A':'#888',borderRadius:'8px',padding:'6px 12px',cursor:'pointer',fontSize:'0.8rem',fontWeight:'600'}}>Τρέχουσα</button>
+                <button onClick={() => setWeekOffset(w => w+1)} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',color:'#4FD1C5',borderRadius:'8px',padding:'6px 10px',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'0.8rem'}}>Επόμ.<ChevronRight size={16}/></button>
               </div>
             </div>
             <div style={{overflowX:'auto'}}>
@@ -219,7 +219,7 @@ export default function AdminPage() {
           <div style={{maxWidth:'520px'}}>
             <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'24px'}}>
               <div style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'8px'}}>
-                <Banknote size={20} color="#D4A843" />
+                <Banknote size={20} color="#4FD1C5" />
                 <h2 style={{color:'#F5F5F5',fontWeight:'600',margin:0,fontSize:'1.1rem'}}>Ενεργοποίηση με μετρητά</h2>
               </div>
               <p style={{color:'#888888',fontSize:'0.8rem',margin:'0 0 20px'}}>Ανοίγει ενεργή συνδρομή χωρίς κάρτα. Ο πελάτης πρέπει να έχει ήδη λογαριασμό (register).</p>
@@ -240,7 +240,7 @@ export default function AdminPage() {
                 ))}
               </select>
 
-              <button onClick={activateCash} disabled={cashBusy} style={{width:'100%',background:'#D4A843',color:'#0A0A0A',fontWeight:'700',padding:'14px',borderRadius:'10px',border:'none',cursor:cashBusy?'default':'pointer',fontSize:'0.95rem',opacity:cashBusy?0.6:1}}>
+              <button onClick={activateCash} disabled={cashBusy} style={{width:'100%',background:'#4FD1C5',color:'#0A0A0A',fontWeight:'700',padding:'14px',borderRadius:'10px',border:'none',cursor:cashBusy?'default':'pointer',fontSize:'0.95rem',opacity:cashBusy?0.6:1}}>
                 {cashBusy ? 'Ενεργοποίηση...' : 'Ενεργοποίηση (μετρητά)'}
               </button>
 

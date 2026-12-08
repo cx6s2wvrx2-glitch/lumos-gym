@@ -5,7 +5,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin', 'greek'] })
 
 export const metadata: Metadata = {
-  title: 'LUMOS GYM — Personal Training Studio',
+  title: 'THRV — Personal Training Studio',
   description: 'Small group personal training studio. Κλείσε τις σταθερές εβδομαδιαίες ώρες προπόνησής σου.',
 }
 

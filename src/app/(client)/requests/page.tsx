@@ -84,7 +84,7 @@ export default function RequestsPage() {
 
   if (loading) return (
     <div style={{minHeight:'100vh',background:'#0A0A0A',display:'flex',alignItems:'center',justifyContent:'center'}}>
-      <Loader2 size={40} color="#D4A843" className="animate-spin" />
+      <Loader2 size={40} color="#4FD1C5" className="animate-spin" />
     </div>
   )
 
@@ -107,7 +107,7 @@ export default function RequestsPage() {
             <div style={{display:'flex',gap:'8px'}}>
               {[{value:'change',label:'Αλλαγή ώρας'},{value:'cancellation',label:'Ακύρωση ώρας'}].map(opt => (
                 <button key={opt.value} onClick={() => setForm(f => ({...f, request_type: opt.value}))}
-                  style={{flex:1,padding:'10px',borderRadius:'10px',border:form.request_type===opt.value?'2px solid #D4A843':'1px solid #2A2A2A',background:form.request_type===opt.value?'rgba(212,168,67,0.1)':'#141414',color:form.request_type===opt.value?'#D4A843':'#888888',cursor:'pointer',fontSize:'0.875rem',fontWeight:'500'}}>
+                  style={{flex:1,padding:'10px',borderRadius:'10px',border:form.request_type===opt.value?'2px solid #4FD1C5':'1px solid #2A2A2A',background:form.request_type===opt.value?'rgba(212,168,67,0.1)':'#141414',color:form.request_type===opt.value?'#4FD1C5':'#888888',cursor:'pointer',fontSize:'0.875rem',fontWeight:'500'}}>
                   {opt.label}
                 </button>
               ))}
@@ -149,7 +149,7 @@ export default function RequestsPage() {
           {success && <div style={{background:'rgba(34,197,94,0.1)',border:'1px solid rgba(34,197,94,0.2)',borderRadius:'10px',padding:'12px',marginBottom:'16px',display:'flex',alignItems:'center',gap:'8px'}}><Check size={16} color="#22C55E" /><p style={{color:'#22C55E',fontSize:'0.875rem',margin:0}}>{success}</p></div>}
 
           <button onClick={handleSubmit} disabled={submitting}
-            style={{width:'100%',background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'14px',borderRadius:'10px',border:'none',cursor:'pointer',fontSize:'1rem',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px'}}>
+            style={{width:'100%',background:'#4FD1C5',color:'#0A0A0A',fontWeight:'600',padding:'14px',borderRadius:'10px',border:'none',cursor:'pointer',fontSize:'1rem',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px'}}>
             {submitting ? <Loader2 size={18} className="animate-spin" /> : <><Send size={18} />Αποστολή Αιτήματος</>}
           </button>
         </div>
@@ -168,7 +168,7 @@ export default function RequestsPage() {
                     Από: {DAY_NAMES[req.current_slot?.day_of_week]} {req.current_slot?.time_start?.substring(0,5)}
                     {req.requested_slot && ` → ${DAY_NAMES[req.requested_slot?.day_of_week]} ${req.requested_slot?.time_start?.substring(0,5)}`}
                   </p>
-                  {req.admin_notes && <p style={{color:'#D4A843',fontSize:'0.75rem',margin:'4px 0 0'}}>📝 {req.admin_notes}</p>}
+                  {req.admin_notes && <p style={{color:'#4FD1C5',fontSize:'0.75rem',margin:'4px 0 0'}}>📝 {req.admin_notes}</p>}
                 </div>
               ))}
             </div>

@@ -9,7 +9,7 @@ const faqs = [
 ]
 
 const NavLink = ({ href, label, active }: { href: string; label: string; active?: boolean }) => (
-  <Link href={href} style={{ color: active ? '#D4A843' : '#888888', textDecoration: 'none', fontSize: '0.875rem', fontWeight: active ? 600 : 400 }}>{label}</Link>
+  <Link href={href} style={{ color: active ? '#4FD1C5' : '#888888', textDecoration: 'none', fontSize: '0.875rem', fontWeight: active ? 600 : 400 }}>{label}</Link>
 )
 
 export default function ContactPage() {
@@ -17,14 +17,14 @@ export default function ContactPage() {
     <div style={{minHeight:'100vh',background:'#0A0A0A',color:'#F5F5F5',fontFamily:'-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif'}}>
       <nav style={{position:'sticky',top:0,zIndex:50,background:'rgba(10,10,10,0.85)',backdropFilter:'blur(12px)',borderBottom:'1px solid #2A2A2A'}}>
         <div className="lm-nav">
-          <Link href="/" style={{color:'#D4A843',fontWeight:'bold',fontSize:'1.15rem',letterSpacing:'0.1em',textDecoration:'none'}}>LUMOS GYM</Link>
+          <Link href="/" style={{color:'#4FD1C5',fontWeight:'bold',fontSize:'1.15rem',letterSpacing:'0.1em',textDecoration:'none'}}>THRV</Link>
           <div className="lm-navlinks">
             <NavLink href="/" label="Αρχική" />
             <NavLink href="/coach" label="Ο Coach" />
             <NavLink href="/results" label="Τα Αποτελέσματά μας" />
             <NavLink href="/contact" label="Επικοινωνία" active />
           </div>
-          <Link href="/register" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'600',padding:'8px 18px',borderRadius:'12px',textDecoration:'none',fontSize:'0.85rem',whiteSpace:'nowrap'}}>Ξεκίνα</Link>
+          <Link href="/register" style={{background:'#4FD1C5',color:'#0A0A0A',fontWeight:'600',padding:'8px 18px',borderRadius:'12px',textDecoration:'none',fontSize:'0.85rem',whiteSpace:'nowrap'}}>Ξεκίνα</Link>
         </div>
       </nav>
 
@@ -37,9 +37,9 @@ export default function ContactPage() {
           <p style={{lineHeight:2.4,fontSize:'1.05rem',margin:'0 0 18px'}}>
             📍 <b>Ηλιούπολη, Αθήνα</b><br />
             🕗 Δευτέρα–Σάββατο · πρωί &amp; απόγευμα<br />
-            📷 <span style={{color:'#D4A843'}}>@n_gianno_</span>
+            📷 <span style={{color:'#4FD1C5'}}>@n_gianno_</span>
           </p>
-          <a href="https://instagram.com/n_gianno_" target="_blank" rel="noopener noreferrer" style={{background:'#D4A843',color:'#0A0A0A',fontWeight:'700',padding:'14px 28px',borderRadius:'12px',textDecoration:'none',display:'inline-block'}}>Στείλε μήνυμα στο Instagram</a>
+          <a href="https://instagram.com/n_gianno_" target="_blank" rel="noopener noreferrer" style={{background:'#4FD1C5',color:'#0A0A0A',fontWeight:'700',padding:'14px 28px',borderRadius:'12px',textDecoration:'none',display:'inline-block'}}>Στείλε μήνυμα στο Instagram</a>
         </div>
 
         <div style={{textAlign:'center',marginBottom:'28px'}}>
@@ -47,7 +47,7 @@ export default function ContactPage() {
         </div>
         {faqs.map(([q, a]) => (
           <div key={q} style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'16px',padding:'20px 24px',marginBottom:'12px'}}>
-            <p style={{color:'#D4A843',fontWeight:700,margin:'0 0 8px'}}>{q}</p>
+            <p style={{color:'#4FD1C5',fontWeight:700,margin:'0 0 8px'}}>{q}</p>
             <p style={{color:'#888888',lineHeight:1.6,margin:0}}>{a}</p>
           </div>
         ))}
@@ -55,8 +55,8 @@ export default function ContactPage() {
 
       <footer style={{borderTop:'1px solid #2A2A2A',padding:'28px 24px'}}>
         <div style={{maxWidth:'1200px',margin:'0 auto',display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:'12px',alignItems:'center'}}>
-          <span style={{color:'#D4A843',fontWeight:'bold',letterSpacing:'0.12em'}}>LUMOS GYM</span>
-          <span style={{color:'#888888',fontSize:'0.85rem'}}>© 2026 LUMOS GYM · @n_gianno_ · Ηλιούπολη, Αθήνα</span>
+          <span style={{color:'#4FD1C5',fontWeight:'bold',letterSpacing:'0.12em'}}>THRV</span>
+          <span style={{color:'#888888',fontSize:'0.85rem'}}>© 2026 THRV · @n_gianno_ · Ηλιούπολη, Αθήνα</span>
         </div>
       </footer>
     </div>
