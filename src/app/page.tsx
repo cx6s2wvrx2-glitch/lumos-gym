@@ -23,6 +23,7 @@ export default function LandingPage() {
             <Link href="/" style={{color:'#4FD1C5',textDecoration:'none',fontSize:'0.875rem',fontWeight:'600'}}>Αρχική</Link>
             <Link href="/coach" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Ο Coach</Link>
             <Link href="/results" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Τα Αποτελέσματά μας</Link>
+            <a href="/#online" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Online Coaching</a>
             <Link href="/contact" style={{color:'#888888',textDecoration:'none',fontSize:'0.875rem'}}>Επικοινωνία</Link>
           </div>
           <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
@@ -76,7 +77,7 @@ export default function LandingPage() {
         <div style={{maxWidth:'1000px',margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:'32px'}}>
           {[
             {value:'2–3',label:'Άτομα ανά group'},
-            {value:'5',label:'Ημέρες την εβδομάδα'},
+            {value:'6',label:'Ημέρες την εβδομάδα'},
             {value:'100%',label:'Προσωπική καθοδήγηση'},
           ].map(stat => (
             <div key={stat.label} className={`reveal d${[stat.label].indexOf(stat.label)+1}`} style={{textAlign:'center'}}>
@@ -150,6 +151,37 @@ export default function LandingPage() {
                 {['Εξατομικευμένο πρόγραμμα','Ευέλικτες ώρες','Προτεραιότητα κράτησης'].map(f => <li key={f} style={{display:'flex',alignItems:'center',gap:'8px',color:'#888888',marginBottom:'8px'}}><Star size={14} color="#4FD1C5" />{f}</li>)}
               </ul>
               <a href="mailto:nick7back@hotmail.com" style={{textAlign:'center',border:'1px solid #2A2A2A',color:'#F5F5F5',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'600',display:'block'}}>Επικοινωνία</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="online" style={{padding:'80px 24px',background:'#0A0A0A'}}>
+        <div style={{maxWidth:'820px',margin:'0 auto'}}>
+          <div style={{textAlign:'center',marginBottom:'48px'}}>
+            <p style={{color:'#4FD1C5',fontWeight:'700',letterSpacing:'0.18em',textTransform:'uppercase',fontSize:'0.8rem',marginBottom:'12px'}}>Online Coaching</p>
+            <h2 style={{fontSize:'2.5rem',fontWeight:'800',color:'#F5F5F5',marginBottom:'12px'}}>Προπονήσου online, όπου κι αν είσαι</h2>
+            <p style={{color:'#888888',fontSize:'1.125rem'}}>Η ίδια εξατομικευμένη προσέγγιση, με διαφορετικό επίπεδο υποστήριξης.</p>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'24px'}}>
+            <div style={{background:'linear-gradient(135deg,#1C1C1C,#222)',border:'2px solid #4FD1C5',borderRadius:'20px',padding:'32px',display:'flex',flexDirection:'column',position:'relative',overflow:'hidden'}}>
+              <div style={{position:'absolute',top:0,left:0,right:0,height:'4px',background:'linear-gradient(90deg,#4FD1C5,#8FF0E4)'}} />
+              <div style={{position:'absolute',top:'16px',right:'16px',background:'#4FD1C5',color:'#0A0A0A',fontSize:'0.75rem',fontWeight:'700',padding:'4px 12px',borderRadius:'999px'}}>ΔΗΜΟΦΙΛΕΣ</div>
+              <p style={{color:'#4FD1C5',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>ΜΗΝΙΑΙΟ COACHING</p>
+              <div style={{marginBottom:'24px'}}><span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€70</span><span style={{color:'#888888'}}>/μήνα</span></div>
+              <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
+                {['Ασκήσεις, βάρη & σετ με αναλυτικές οδηγίες','Βιβλιοθήκη βίντεο ασκήσεων','Εβδομαδιαίο check-in (WhatsApp ή video)','Εβδομαδιαίες προσαρμογές πλάνου','Πρόσβαση στην εφαρμογή THRV'].map(f => <li key={f} style={{display:'flex',alignItems:'flex-start',gap:'8px',color:'#888888',marginBottom:'10px'}}><Star size={14} color="#4FD1C5" style={{flexShrink:0,marginTop:'4px'}} />{f}</li>)}
+              </ul>
+              <a href="https://buy.stripe.com/dRmcN4h1x8We4dl7ED0oM00" style={{textAlign:'center',background:'#4FD1C5',color:'#0A0A0A',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'700',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px'}}>Ξεκίνα τώρα <ArrowRight size={16} /></a>
+            </div>
+            <div style={{background:'#1C1C1C',border:'1px solid #2A2A2A',borderRadius:'20px',padding:'32px',display:'flex',flexDirection:'column'}}>
+              <p style={{color:'#4FD1C5',fontWeight:'600',letterSpacing:'0.1em',marginBottom:'8px'}}>1:1 FULL COACHING</p>
+              <div style={{marginBottom:'6px'}}><span style={{fontSize:'3rem',fontWeight:'900',color:'#F5F5F5'}}>€999</span><span style={{color:'#888888'}}>/ 16 εβδομάδες</span></div>
+              <p style={{color:'#666',fontSize:'0.82rem',marginBottom:'18px'}}>Κατόπιν αίτησης. Περιορισμένες θέσεις.</p>
+              <ul style={{listStyle:'none',padding:0,margin:'0 0 32px',flex:1}}>
+                {['Πλήρως εξατομικευμένο πλάνο προπόνησης & διατροφής','Καθημερινή επικοινωνία στο WhatsApp','Εβδομαδιαία προσωπική 1:1 κλήση','Πρόσβαση στην εφαρμογή THRV','Καθοδήγηση σε mindset & συνήθειες','Εγγύηση αποτελέσματος'].map(f => <li key={f} style={{display:'flex',alignItems:'flex-start',gap:'8px',color:'#888888',marginBottom:'10px'}}><Star size={14} color="#4FD1C5" style={{flexShrink:0,marginTop:'4px'}} />{f}</li>)}
+              </ul>
+              <a href="https://buy.stripe.com/cNicN4dPldcu1194sr0oM01" style={{textAlign:'center',border:'1px solid #4FD1C5',color:'#4FD1C5',padding:'12px',borderRadius:'12px',textDecoration:'none',fontWeight:'600',display:'block'}}>Κάνε αίτηση</a>
             </div>
           </div>
         </div>
