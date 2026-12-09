@@ -137,3 +137,9 @@
   #cine-grain{ animation:none; }
   .reveal,.reveal-scale{ opacity:1!important; transform:none!important; }
 }
+
+/* Hero text hidden over the video (clean video like the artifact) — only buttons show */
+.cine-hero .cine-eyebrow,
+.cine-hero .cine-title,
+.cine-hero .cine-sub { display:none !important; }
+.cine-hero-in { max-width:820px; }
