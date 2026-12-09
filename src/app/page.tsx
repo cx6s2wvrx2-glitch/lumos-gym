@@ -211,6 +211,7 @@ export default function LandingPage() {
             <a href="/site/results.html" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Τα Αποτελέσματά μας</a>
             <a href="/#online" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Online Coaching</a>
             <a href="/site/contact.html" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Επικοινωνία</a>
+            <Link href="/interest" style={{ color: '#4FD1C5', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 600 }}>Κλείσε Γνωριμία</Link>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             {isAdmin && (
@@ -373,7 +374,10 @@ export default function LandingPage() {
         <div className="reveal" style={{ maxWidth: '640px', margin: '0 auto' }}>
           <h2 className="cine-h2">Έτοιμος να ξεκινήσεις;</h2>
           <p className="cine-subh" style={{ marginBottom: '36px' }}>Οι θέσεις είναι περιορισμένες. Κάθε slot έχει max 3 άτομα.</p>
-          <Link href="/register" className="cine-btnp mag" style={{ padding: '18px 48px', fontSize: '1.1rem' }}>Κλείσε τη Θέση σου <ArrowRight size={20} /></Link>
+          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href="/register" className="cine-btnp mag" style={{ padding: '18px 48px', fontSize: '1.1rem' }}>Κλείσε τη Θέση σου <ArrowRight size={20} /></Link>
+            <Link href="/interest" className="cine-btng" style={{ padding: '18px 40px', fontSize: '1.1rem' }}>Κλείσε Γνωριμία</Link>
+          </div>
         </div>
       </section>
 
