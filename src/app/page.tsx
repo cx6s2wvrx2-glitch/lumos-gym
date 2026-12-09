@@ -202,7 +202,7 @@ export default function LandingPage() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <Link href="/login" style={{ color: '#b9b4ab', textDecoration: 'none', padding: '8px 16px', borderRadius: '8px', fontSize: '0.875rem' }}>Σύνδεση</Link>
-            <Link href="/register" className="cine-btnp" style={{ padding: '9px 20px', fontSize: '0.85rem' }}>Ξεκίνα τώρα</Link>
+            <Link href="/register" className="cine-btnp" style={{ padding: '9px 20px', fontSize: '0.85rem' }}>Εγγραφή</Link>
           </div>
         </div>
       </nav>
