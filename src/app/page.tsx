@@ -1,10 +1,22 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Users, Clock, Shield, Star } from 'lucide-react'
+import { createClient } from '@/lib/supabase/client'
 
 export default function LandingPage() {
+  const [isAdmin, setIsAdmin] = useState(false)
+
+  useEffect(() => {
+    const supabase = createClient()
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      if (!session) return
+      const { data: profile } = await supabase.from('profiles').select('role').eq('id', session.user.id).single()
+      if (profile?.role === 'admin') setIsAdmin(true)
+    })
+  }, [])
+
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const mobile = window.innerWidth < 720
@@ -201,6 +213,9 @@ export default function LandingPage() {
             <a href="/site/contact.html" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Επικοινωνία</a>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {isAdmin && (
+              <Link href="/admin" style={{ color: '#4FD1C5', textDecoration: 'none', padding: '8px 14px', borderRadius: '8px', fontSize: '0.875rem', fontWeight: 700, border: '1px solid #4FD1C5' }}>Διαχείριση</Link>
+            )}
             <Link href="/login" style={{ color: '#b9b4ab', textDecoration: 'none', padding: '8px 16px', borderRadius: '8px', fontSize: '0.875rem' }}>Σύνδεση</Link>
             <Link href="/register" className="cine-btnp" style={{ padding: '9px 20px', fontSize: '0.85rem' }}>Εγγραφή</Link>
           </div>
