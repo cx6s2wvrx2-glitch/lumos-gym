@@ -195,10 +195,10 @@ export default function LandingPage() {
           </div>
           <div className="lm-navlinks">
             <Link href="/" style={{ color: '#4FD1C5', textDecoration: 'none', fontSize: '0.875rem', fontWeight: '600' }}>Αρχική</Link>
-            <Link href="/coach" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Ο Coach</Link>
-            <Link href="/results" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Τα Αποτελέσματά μας</Link>
+            <a href="/site/coach.html" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Ο Coach</a>
+            <a href="/site/results.html" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Τα Αποτελέσματά μας</a>
             <a href="/#online" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Online Coaching</a>
-            <Link href="/contact" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Επικοινωνία</Link>
+            <a href="/site/contact.html" style={{ color: '#b9b4ab', textDecoration: 'none', fontSize: '0.875rem' }}>Επικοινωνία</a>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <Link href="/login" style={{ color: '#b9b4ab', textDecoration: 'none', padding: '8px 16px', borderRadius: '8px', fontSize: '0.875rem' }}>Σύνδεση</Link>
@@ -210,7 +210,7 @@ export default function LandingPage() {
       {/* HERO */}
       <section id="cine-hero" className="cine-hero">
         <video id="cine-video" autoPlay muted loop playsInline>
-          <source src="/gym-bg.mp4" type="video/mp4" />
+          <source src="/hero-desktop.mp4" type="video/mp4" />
         </video>
         <div className="cine-hov" />
         <div id="cine-heroIn" className="cine-hero-in">
